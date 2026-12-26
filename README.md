@@ -2,7 +2,8 @@
 
 A free, browser-based tool for learning Spanish verbs. Play it at **https://johnlaroy.github.io/spanish/**
 
-- **Verb Blaster:** type each falling verb in Spanish before it lands on Barcelona. 64 verbs, three levels, and stars and a trophy to earn on each verb.
+- **Verb Blaster:** type each falling verb in Spanish before it lands. 64 verbs, three levels, and stars and a trophy to earn on each verb.
+- **Spain or Argentina:** one switch changes the whole app. Spain has tú and vosotros, over Barcelona. Argentina has vos and ustedes, its own sounds and everyday words, and Buenos Aires. Each keeps its own stars.
 - **Language Tips:** six short pages on pronunciation, building phrases, pronouns and endings, flashcards, everyday phrases, and more verb forms.
 
 There are no accounts, ads or tracking. Progress is saved only in your own browser, so clearing your browser data resets it.

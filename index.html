@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Español: Spanish learning tool</title>
-  <meta name="description" content="A free Spanish verb game: type each verb before it lands on Barcelona. Plus Language Tips, six short pages on how Spanish works." />
+  <meta name="description" content="A free Spanish verb game: type each verb before it lands. Switch between the Spanish of Spain and of Argentina. Plus Language Tips, six short pages on how Spanish works." />
   <link rel="canonical" href="https://johnlaroy.github.io/spanish/" />
   <meta property="og:type" content="website" /><meta property="og:url" content="https://johnlaroy.github.io/spanish/" />
-  <meta property="og:title" content="Español: learn Spanish verbs with Verb Blaster" /><meta property="og:description" content="A free Spanish verb game: type each verb before it lands on Barcelona. Plus Language Tips, six short pages on how Spanish works." />
+  <meta property="og:title" content="Español: learn Spanish verbs with Verb Blaster" /><meta property="og:description" content="A free Spanish verb game: type each verb before it lands. Switch between the Spanish of Spain and of Argentina. Plus Language Tips, six short pages on how Spanish works." />
   <meta property="og:image" content="https://johnlaroy.github.io/spanish/assets/share.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta name="twitter:card" content="summary_large_image" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="assets/icon-180.png" />
@@ -253,6 +253,14 @@
     .gm-tips i{font-style:normal;color:#b8301a;font-weight:700}
     .gm table th{white-space:nowrap}
     @media (min-width:761px) and (min-height:500px) and (max-height:720px){.gm-over{padding:7px 16px}}
+    /* Spain or Argentina */
+    html:not([data-region=ar]) [data-r=ar],html[data-region=ar] [data-r=es]{display:none}
+    .region{display:flex;flex:none;border:1.5px solid var(--color-border);border-radius:99px;padding:2px;background:var(--color-surface)}
+    .region button{display:flex;gap:7px;align-items:center;min-height:36px;padding:0 12px 0 9px;border-radius:99px;font-size:14px;font-weight:700;color:var(--color-text-muted)}.region button:hover{color:var(--color-text)}
+    .region svg{width:21px;height:14px;border-radius:3px;box-shadow:0 0 0 1px #0003;opacity:.75}.region [aria-pressed=true]{background:var(--color-primary-highlight);color:var(--color-text);box-shadow:inset 0 0 0 1.5px var(--color-primary)}.region [aria-pressed=true] svg{opacity:1}
+    .part-region{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+    .help-btn{white-space:nowrap}
+    @media (max-width:1100px){.actions .region span{display:none}.actions .region button{padding:0 9px}}
 
     /* ---------- The website's own additions: phones ---------- */
     #pSet{border-radius:24px}
@@ -273,8 +281,10 @@
     .gm.tight .gm-console{padding:6px 10px 8px}.gm.tight .gm-pace{display:none}.gm.tight .gm-top{gap:4px;margin-bottom:6px}.gm.tight .gm-say{font-size:14px;line-height:1.35;min-height:1.35em}.gm.tight .gm-entry input,.gm.tight .gm-entry .red{height:46px;min-height:46px}.gm.tight .gm-keys button{min-height:40px}
     .gm.tight .gm-tips{gap:0 12px;margin-bottom:5px;padding:4px 10px;font-size:13px;line-height:1.35}.gm.tight .gm-tips small{display:none}
     .gm.tight .gm-over{padding:8px 10px}.gm.tight .gm-card{gap:4px}.gm.tight .gm-card>p:first-child{display:none}.gm.tight .gm-tr.big{font-size:1.8rem}
+    /* The Spain and Argentina switch needs the app name's room. */
+    @media (max-width:430px),(max-height:499px) and (max-width:900px){.logo .title{display:none}.appbar .help-btn{padding-left:16px;padding-right:16px}}
     /* The smallest phones */
-    @media (max-width:360px){.help-btn{white-space:nowrap;padding-left:12px;padding-right:12px}.logo .title h1{font-size:1.2rem}.logo .app-icon{width:30px;height:30px}.gm-tiles .cta{padding:4px 8px;font-size:14px;white-space:nowrap}.nav .game small,.nav .tips small{display:none}.nav .game b,.nav .tips b{font-size:13px}}
+    @media (max-width:360px){.appbar .actions{gap:6px}.actions .region button{padding:0 7px}.appbar .help-btn{padding-left:10px;padding-right:10px}.logo .title h1{font-size:1.2rem}.logo .app-icon{width:30px;height:30px}.gm-tiles .cta{padding:4px 8px;font-size:14px;white-space:nowrap}.nav .game small,.nav .tips small{display:none}.nav .game b,.nav .tips b{font-size:13px}}
     @media (max-width:620px) and (max-height:600px){.gm-over.front{padding:10px}.gm-home{gap:8px}.gm-logo p{display:none}.gm-logo h2{font-size:2.2rem}.gm-play{min-height:50px}.gm-tiles button{padding:7px 9px}.gm-tiles b{font-size:15.5px}.gm-tiles .st{min-height:26px}.gm-tiles .st svg{width:20px;height:20px}}
   </style>
 </head>
@@ -283,7 +293,7 @@
     <div class="appbar">
     <header class="header">
       <div class="logo"><img class="app-icon" src="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%20xmlns:c2pa=%22http://c2pa.org/manifest%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22s%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%230f5ea8%22/%3E%3Cstop%20offset=%22.62%22%20stop-color=%22%2335a7cf%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23ffe2a0%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id=%22t%22%20x1=%220%22%20x2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23fff3d6%22/%3E%3Cstop%20offset=%22.55%22%20stop-color=%22%23eccb98%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23b98a62%22/%3E%3C/linearGradient%3E%3CclipPath%20id=%22r%22%3E%3Crect%20width=%2264%22%20height=%2264%22%20rx=%2214%22/%3E%3C/clipPath%3E%3C/defs%3E%3Cg%20clip-path=%22url(%23r)%22%3E%3Crect%20width=%2264%22%20height=%2264%22%20fill=%22url(%23s)%22/%3E%3Cg%20stroke=%22%23fff6dc%22%20stroke-width=%22.7%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M32%2029%2032%209%2043%2012Z%22%20fill=%22%23ffc93c%22/%3E%3Cpath%20d=%22M32%2029%2043%2012%2051%2020Z%22%20fill=%22%23f58a2c%22/%3E%3Cpath%20d=%22M32%2029%2051%2020%2053%2032Z%22%20fill=%22%23ffd86b%22/%3E%3Cpath%20d=%22M32%2029%2053%2032%2049%2042Z%22%20fill=%22%23f58a2c%22/%3E%3Cpath%20d=%22M32%2029%2032%209%2021%2012Z%22%20fill=%22%23f7a13d%22/%3E%3Cpath%20d=%22M32%2029%2021%2012%2013%2020Z%22%20fill=%22%23ffd86b%22/%3E%3Cpath%20d=%22M32%2029%2013%2020%2011%2032Z%22%20fill=%22%23f58a2c%22/%3E%3Cpath%20d=%22M32%2029%2011%2032%2015%2042Z%22%20fill=%22%23ffc93c%22/%3E%3C/g%3E%3Cg%20fill=%22url(%23t)%22%20stroke=%22%237a4f36%22%20stroke-width=%22.7%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M26%2052C26%2034%2029%2022%2031%2016h2c2%206%205%2018%205%2036Z%22/%3E%3Cpath%20d=%22M18.500%2052c0-13%202-20%203.600-25h1.800c1.600%205%203.600%2012%203.600%2025Z%22/%3E%3Cpath%20d=%22M36.500%2052c0-13%202-20%203.600-25h1.800c1.600%205%203.600%2012%203.600%2025Z%22/%3E%3Cpath%20d=%22M12%2052c0-9%201.500-13%202.700-17h1.600c1.200%204%202.700%208%202.700%2017Z%22/%3E%3Cpath%20d=%22M45%2052c0-9%201.500-13%202.700-17h1.600c1.200%204%202.700%208%202.700%2017Z%22/%3E%3C/g%3E%3Cg%20fill=%22%237a4f36%22%3E%3Cpath%20d=%22M31.200%2024h1.600v3h-1.600zM30.500%2030h1.200v4h-1.200zM32.400%2030h1.200v4h-1.200zM30%2037h1.500v4H30zM32.600%2037h1.500v4h-1.500zM22.300%2033h1.400v3h-1.400zM40.300%2033h1.400v3h-1.400zM22.200%2039h1.600v4h-1.600zM40.200%2039h1.600v4h-1.600z%22/%3E%3C/g%3E%3Cpath%20d=%22M31%207h2v2.500h2.500v2H33v5h-2v-5h-2.500v-2H31Z%22%20fill=%22%23fffdf2%22%20stroke=%22%237a4f36%22%20stroke-width=%22.4%22/%3E%3Cg%3E%3Ccircle%20cx=%2223%22%20cy=%2225.500%22%20r=%221.900%22%20fill=%22%23e8502f%22/%3E%3Ccircle%20cx=%2241%22%20cy=%2225.500%22%20r=%221.900%22%20fill=%22%23e8502f%22/%3E%3Ccircle%20cx=%2215.500%22%20cy=%2233.600%22%20r=%221.700%22%20fill=%22%23ffc93c%22/%3E%3Ccircle%20cx=%2248.500%22%20cy=%2233.600%22%20r=%221.700%22%20fill=%22%23ffc93c%22/%3E%3C/g%3E%3Cpath%20d=%22M0%2050q8-5%2016%200t16%200%2016%200%2016%200v14H0Z%22%20fill=%22%23fffaf0%22/%3E%3Cg%3E%3Cpath%20d=%22M1%2052l7-2%203%205-9%203Z%22%20fill=%22%231c4fa3%22/%3E%3Cpath%20d=%22M10%2050l7%201.500-2%205.500-4-1Z%22%20fill=%22%233f8fd8%22/%3E%3Cpath%20d=%22M18.500%2052l7%20.5-1%206-7-1.500Z%22%20fill=%22%23ffc93c%22/%3E%3Cpath%20d=%22M27%2052l7-1.500%201%207-9%201Z%22%20fill=%22%23e8502f%22/%3E%3Cpath%20d=%22M36%2051l7-1%202%207-8%201Z%22%20fill=%22%2312a5a8%22/%3E%3Cpath%20d=%22M45%2051.500l7%20.5%201%206-6-1Z%22%20fill=%22%23ffc93c%22/%3E%3Cpath%20d=%22M54%2052l9-2v7l-8%201Z%22%20fill=%22%23c60b1e%22/%3E%3Cpath%20d=%22M1%2060l10-3%203%207H1Z%22%20fill=%22%2312a5a8%22/%3E%3Cpath%20d=%22M13%2058l10%201.500%201%204.500H16Z%22%20fill=%22%23e8502f%22/%3E%3Cpath%20d=%22M25%2060l9-1%202%205H26Z%22%20fill=%22%231c4fa3%22/%3E%3Cpath%20d=%22M36.500%2059.500l9-1%203%205.500H38Z%22%20fill=%22%23f58a2c%22/%3E%3Cpath%20d=%22M48%2059l8%20.5-1%204.500h-5Z%22%20fill=%22%233f8fd8%22/%3E%3Cpath%20d=%22M58%2059.500l5-1V64h-6Z%22%20fill=%22%2312a5a8%22/%3E%3C/g%3E%3C/g%3E%3Cmetadata%3E%3Cc2pa:manifest%3EAAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo3NjM5ZDk5Ni03Mjg2LTQxMjYtOTI0My0yNDYwMTZiZjYzODEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaC5lQKYE9toNymVdcLFzCREAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo2MGE3NTgyZi1kN2NmLTQ2YzYtOWM4OS00NzNhOTNkNGI5NTNscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNowwqkqb/sp/jnZakE8lIXIgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg05OLy2Q6ReGVjEwmgAB1q8XGzLmr6psSgfqkhkHYybikZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaF/KK5G7PFoXlhIlqVwwxjgAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYINRQAzOUSbIWFmBDmP6dcqR0PodbsomGg8r6UoJCmsDRZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQr0Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjc2MzlkOTk2LTcyODYtNDEyNi05MjQzLTI0NjAxNmJmNjM4MS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmIwM2RjYzg4LTFjZTctNDEwNC1iMmJmLTU0ODQzYjRlYTZmM3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDTk4vLZDpF4ZWMTCaAAHWrxcbMuavqmxKB%2BqSGQdjJuKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggB5ue8BJbwKAbp%2BbAG%2BU3pt5kuWT6N/S8eicyZNjkaOuiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgglXIAtmAl7bWDW1VNitsrkL0EahUA5rDPHZQ3A/58ist0Y2xhaW1fZ2VuZXJhdG9yX2luZm%2BjZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj%2BOPEz5o%2BnMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1%2BUCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9%2B1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQJIpu0l44Wx5OE3q8A3c1tYkQ6TJdk/p6UDI4z%2BybRvqAtpH1H5b7LGgOVv3ekmSEYAxAYKp9/Lx5vm95NIogLY=%3C/c2pa:manifest%3E%3C/metadata%3E%3C/svg%3E" alt="" /><div class="title"><h1>Español</h1></div></div>
-      <div class="actions"><button class="help-btn" id="helpOpen">How to use</button><button class="theme-toggle" data-theme-toggle aria-label="Switch light or dark theme">◐</button></div>
+      <div class="actions"><div class="region" role="group" aria-label="Which Spanish"><button data-region-set="es" aria-pressed="true" aria-label="Spain" title="Spanish of Spain"><svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#c60b1e"/><rect y="4" width="24" height="8" fill="#ffc400"/></svg><span>Spain</span></button><button data-region-set="ar" aria-pressed="false" aria-label="Argentina" title="Spanish of Argentina"><svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#74acdf"/><rect y="5.33" width="24" height="5.34" fill="#fff"/><circle cx="12" cy="8" r="1.8" fill="#f6b40e"/></svg><span>Argentina</span></button></div><button class="help-btn" id="helpOpen">How to use</button><button class="theme-toggle" data-theme-toggle aria-label="Switch light or dark theme">◐</button></div>
     </header>
     <nav class="nav" aria-label="Page navigation"><button class="game active" data-page="page6"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3v5" stroke="#ffc93c" stroke-width="2" stroke-linecap="round"/><path d="M13 22C13 5 35 5 35 22Z" fill="#d8f7fb"/><path d="M13 22C13 12 18 9 24 9V22Z" fill="#ffd86b" opacity=".8"/><path d="M35 22C35 12 30 9 24 9V22Z" fill="#7fd3cf" opacity=".9"/><ellipse cx="24" cy="18" rx="7" ry="8" fill="#6b3fa0"/><circle cx="21.200" cy="15.500" r="2.500" fill="#fff"/><circle cx="26.800" cy="15.500" r="2.500" fill="#fff"/><circle cx="21.600" cy="16" r="1.200" fill="#10284a"/><circle cx="26.400" cy="16" r="1.200" fill="#10284a"/><ellipse cx="24" cy="24.500" rx="21" ry="7" fill="#fffaf0" stroke="#ffc93c" stroke-width="2"/><path d="M5 23l6-2.500 1 7.500-5-1Z" fill="#e8502f"/><path d="M13 20l7-1 .5 10-6.500-1Z" fill="#1c4fa3"/><path d="M21.500 19h6l-.5 11h-5Z" fill="#ffc93c"/><path d="M28.500 19l7 1-1 8.500-6.500 1Z" fill="#12a5a8"/><path d="M37 20.500l6 2.500-2 4-5 1Z" fill="#f58a2c"/><path d="M22 34h4l1.500 7H31v5H17v-5h3.500Z" fill="#fff3d6"/><path d="M23 41h2v5h-2z" fill="#7a4f36"/></svg><span><b>Verb Blaster</b><small id="navStars">Play</small></span></button><button class="tips" id="navTips"><i class="tips-tile" aria-hidden="true">ñ</i><span><b>Language Tips</b><small>How Spanish works</small></span></button><div class="study"><button data-page="page7"><span class="k">1</span>Pronunciation</button><button data-page="page1"><span class="k">2</span>Phrase Builder</button><button data-page="page2"><span class="k">3</span>Pronouns and Endings</button><button data-page="page3"><span class="k">4</span>Flashcards</button><button data-page="page4"><span class="k">5</span>Phrases</button><button data-page="page5"><span class="k">6</span>More Verb Forms</button></div></nav>
     </div>
@@ -309,7 +319,7 @@
         <div class="panel"><h3>New letters and pairs: not in the English alphabet</h3><div class="abc big" id="abcNew"></div></div>
         <div class="panel"><h3>Letters you know with a different sound</h3><div class="abc" id="abcDiff"></div></div>
         <div class="panel"><h3>Letters that sound much like English</h3><div class="abc" id="abcSame"></div></div>
-        <div class="panel"><h3>The whole alphabet in order</h3><div class="abc-row" id="abcRow"></div><p class="hint" style="margin-top:var(--space-4)">Which part is stressed? If a word ends in a vowel, n or s, the second-to-last: <strong>hablo</strong>, AH-bloh. Otherwise the last: <strong>hablar</strong>, ah-BLAHR. An accent mark overrules both: <strong>habló</strong>, ah-BLOH. The sounds here follow Spain. Latin America says “s” where they say “th”.</p></div>
+        <div class="panel"><h3>The whole alphabet in order</h3><div class="abc-row" id="abcRow"></div><p class="hint" style="margin-top:var(--space-4)">Which part is stressed? If a word ends in a vowel, n or s, the second-to-last: <strong>hablo</strong>, AH-bloh. Otherwise the last: <strong>hablar</strong>, ah-BLAHR. An accent mark overrules both: <strong>habló</strong>, ah-BLOH. <span data-r="es">The sounds here follow Spain. Latin America says “s” where they say “th”.</span><span data-r="ar">The sounds here follow Buenos Aires.</span></p></div>
       </section>
       <section class="page" id="page1">
         <div class="levels" id="levelTabs" role="tablist" aria-label="Complexity level"></div>
@@ -340,7 +350,7 @@
         <div class="panel"><h3>How one verb changes</h3><p class="hint" style="margin-top:var(--space-3)">One verb, <strong>hacer</strong>, in different kinds of phrases. Watch where the little word <strong>lo</strong> (it) goes.</p><div class="scroll-x"><table style="margin-top:var(--space-4)"><thead><tr><th>Pattern</th><th>Spanish</th><th>Meaning</th><th>Pieces</th></tr></thead><tbody id="patternTable"></tbody></table></div></div>
       </section>
       <section class="page" id="page4">
-        <div class="hero solo"><div class="panel"><span class="eyebrow">Language Tips</span><h2>Phrases</h2><p class="muted">Short, natural phrases as people say them in Spain. In the pronunciations, CAPITALS mark the stressed syllable.</p></div></div>
+        <div class="hero solo"><div class="panel"><span class="eyebrow">Language Tips</span><h2>Phrases</h2><p class="muted">Short, natural phrases as people say them in <span data-r="es">Spain</span><span data-r="ar">Argentina</span>. In the pronunciations, CAPITALS mark the stressed syllable.</p></div></div>
         <div class="phrase-group" id="phraseTables"></div>
       </section>
       <section class="page" id="page5">
@@ -358,6 +368,7 @@
   <dialog class="help" id="help" aria-labelledby="helpTitle">
     <div class="help-head"><img src="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%20xmlns:c2pa=%22http://c2pa.org/manifest%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22s%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%230f5ea8%22/%3E%3Cstop%20offset=%22.62%22%20stop-color=%22%2335a7cf%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23ffe2a0%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id=%22t%22%20x1=%220%22%20x2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23fff3d6%22/%3E%3Cstop%20offset=%22.55%22%20stop-color=%22%23eccb98%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23b98a62%22/%3E%3C/linearGradient%3E%3CclipPath%20id=%22r%22%3E%3Crect%20width=%2264%22%20height=%2264%22%20rx=%2214%22/%3E%3C/clipPath%3E%3C/defs%3E%3Cg%20clip-path=%22url(%23r)%22%3E%3Crect%20width=%2264%22%20height=%2264%22%20fill=%22url(%23s)%22/%3E%3Cg%20stroke=%22%23fff6dc%22%20stroke-width=%22.7%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M32%2029%2032%209%2043%2012Z%22%20fill=%22%23ffc93c%22/%3E%3Cpath%20d=%22M32%2029%2043%2012%2051%2020Z%22%20fill=%22%23f58a2c%22/%3E%3Cpath%20d=%22M32%2029%2051%2020%2053%2032Z%22%20fill=%22%23ffd86b%22/%3E%3Cpath%20d=%22M32%2029%2053%2032%2049%2042Z%22%20fill=%22%23f58a2c%22/%3E%3Cpath%20d=%22M32%2029%2032%209%2021%2012Z%22%20fill=%22%23f7a13d%22/%3E%3Cpath%20d=%22M32%2029%2021%2012%2013%2020Z%22%20fill=%22%23ffd86b%22/%3E%3Cpath%20d=%22M32%2029%2013%2020%2011%2032Z%22%20fill=%22%23f58a2c%22/%3E%3Cpath%20d=%22M32%2029%2011%2032%2015%2042Z%22%20fill=%22%23ffc93c%22/%3E%3C/g%3E%3Cg%20fill=%22url(%23t)%22%20stroke=%22%237a4f36%22%20stroke-width=%22.7%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M26%2052C26%2034%2029%2022%2031%2016h2c2%206%205%2018%205%2036Z%22/%3E%3Cpath%20d=%22M18.500%2052c0-13%202-20%203.600-25h1.800c1.600%205%203.600%2012%203.600%2025Z%22/%3E%3Cpath%20d=%22M36.500%2052c0-13%202-20%203.600-25h1.800c1.600%205%203.600%2012%203.600%2025Z%22/%3E%3Cpath%20d=%22M12%2052c0-9%201.500-13%202.700-17h1.600c1.200%204%202.700%208%202.700%2017Z%22/%3E%3Cpath%20d=%22M45%2052c0-9%201.500-13%202.700-17h1.600c1.200%204%202.700%208%202.700%2017Z%22/%3E%3C/g%3E%3Cg%20fill=%22%237a4f36%22%3E%3Cpath%20d=%22M31.200%2024h1.600v3h-1.600zM30.500%2030h1.200v4h-1.200zM32.400%2030h1.200v4h-1.200zM30%2037h1.500v4H30zM32.600%2037h1.500v4h-1.500zM22.300%2033h1.400v3h-1.400zM40.300%2033h1.400v3h-1.400zM22.200%2039h1.600v4h-1.600zM40.200%2039h1.600v4h-1.600z%22/%3E%3C/g%3E%3Cpath%20d=%22M31%207h2v2.500h2.500v2H33v5h-2v-5h-2.500v-2H31Z%22%20fill=%22%23fffdf2%22%20stroke=%22%237a4f36%22%20stroke-width=%22.4%22/%3E%3Cg%3E%3Ccircle%20cx=%2223%22%20cy=%2225.500%22%20r=%221.900%22%20fill=%22%23e8502f%22/%3E%3Ccircle%20cx=%2241%22%20cy=%2225.500%22%20r=%221.900%22%20fill=%22%23e8502f%22/%3E%3Ccircle%20cx=%2215.500%22%20cy=%2233.600%22%20r=%221.700%22%20fill=%22%23ffc93c%22/%3E%3Ccircle%20cx=%2248.500%22%20cy=%2233.600%22%20r=%221.700%22%20fill=%22%23ffc93c%22/%3E%3C/g%3E%3Cpath%20d=%22M0%2050q8-5%2016%200t16%200%2016%200%2016%200v14H0Z%22%20fill=%22%23fffaf0%22/%3E%3Cg%3E%3Cpath%20d=%22M1%2052l7-2%203%205-9%203Z%22%20fill=%22%231c4fa3%22/%3E%3Cpath%20d=%22M10%2050l7%201.500-2%205.500-4-1Z%22%20fill=%22%233f8fd8%22/%3E%3Cpath%20d=%22M18.500%2052l7%20.5-1%206-7-1.500Z%22%20fill=%22%23ffc93c%22/%3E%3Cpath%20d=%22M27%2052l7-1.500%201%207-9%201Z%22%20fill=%22%23e8502f%22/%3E%3Cpath%20d=%22M36%2051l7-1%202%207-8%201Z%22%20fill=%22%2312a5a8%22/%3E%3Cpath%20d=%22M45%2051.500l7%20.5%201%206-6-1Z%22%20fill=%22%23ffc93c%22/%3E%3Cpath%20d=%22M54%2052l9-2v7l-8%201Z%22%20fill=%22%23c60b1e%22/%3E%3Cpath%20d=%22M1%2060l10-3%203%207H1Z%22%20fill=%22%2312a5a8%22/%3E%3Cpath%20d=%22M13%2058l10%201.500%201%204.500H16Z%22%20fill=%22%23e8502f%22/%3E%3Cpath%20d=%22M25%2060l9-1%202%205H26Z%22%20fill=%22%231c4fa3%22/%3E%3Cpath%20d=%22M36.500%2059.500l9-1%203%205.500H38Z%22%20fill=%22%23f58a2c%22/%3E%3Cpath%20d=%22M48%2059l8%20.5-1%204.500h-5Z%22%20fill=%22%233f8fd8%22/%3E%3Cpath%20d=%22M58%2059.500l5-1V64h-6Z%22%20fill=%22%2312a5a8%22/%3E%3C/g%3E%3C/g%3E%3Cmetadata%3E%3Cc2pa:manifest%3EAAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo3NjM5ZDk5Ni03Mjg2LTQxMjYtOTI0My0yNDYwMTZiZjYzODEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaC5lQKYE9toNymVdcLFzCREAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo2MGE3NTgyZi1kN2NmLTQ2YzYtOWM4OS00NzNhOTNkNGI5NTNscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNowwqkqb/sp/jnZakE8lIXIgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg05OLy2Q6ReGVjEwmgAB1q8XGzLmr6psSgfqkhkHYybikZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaF/KK5G7PFoXlhIlqVwwxjgAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYINRQAzOUSbIWFmBDmP6dcqR0PodbsomGg8r6UoJCmsDRZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQr0Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjc2MzlkOTk2LTcyODYtNDEyNi05MjQzLTI0NjAxNmJmNjM4MS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmIwM2RjYzg4LTFjZTctNDEwNC1iMmJmLTU0ODQzYjRlYTZmM3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDTk4vLZDpF4ZWMTCaAAHWrxcbMuavqmxKB%2BqSGQdjJuKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggB5ue8BJbwKAbp%2BbAG%2BU3pt5kuWT6N/S8eicyZNjkaOuiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgglXIAtmAl7bWDW1VNitsrkL0EahUA5rDPHZQ3A/58ist0Y2xhaW1fZ2VuZXJhdG9yX2luZm%2BjZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj%2BOPEz5o%2BnMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1%2BUCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9%2B1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQJIpu0l44Wx5OE3q8A3c1tYkQ6TJdk/p6UDI4z%2BybRvqAtpH1H5b7LGgOVv3ekmSEYAxAYKp9/Lx5vm95NIogLY=%3C/c2pa:manifest%3E%3C/metadata%3E%3C/svg%3E" alt="" /><h2 id="helpTitle">¡Bienvenidos! Welcome</h2><button id="helpClose" aria-label="Close guide">×</button></div>
     <div class="help-body">
+      <div class="part-region"><b>Which Spanish are you learning?</b><div class="region" role="group" aria-label="Which Spanish"><button data-region-set="es" aria-pressed="true" aria-label="Spain" title="Spanish of Spain"><svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#c60b1e"/><rect y="4" width="24" height="8" fill="#ffc400"/></svg><span>Spain</span></button><button data-region-set="ar" aria-pressed="false" aria-label="Argentina" title="Spanish of Argentina"><svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#74acdf"/><rect y="5.33" width="24" height="5.34" fill="#fff"/><circle cx="12" cy="8" r="1.8" fill="#f6b40e"/></svg><span>Argentina</span></button></div></div>
       <section class="part play"><button class="part-main" data-go="page6"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3v5" stroke="#ffc93c" stroke-width="2" stroke-linecap="round"/><path d="M13 22C13 5 35 5 35 22Z" fill="#d8f7fb"/><path d="M13 22C13 12 18 9 24 9V22Z" fill="#ffd86b" opacity=".8"/><path d="M35 22C35 12 30 9 24 9V22Z" fill="#7fd3cf" opacity=".9"/><ellipse cx="24" cy="18" rx="7" ry="8" fill="#6b3fa0"/><circle cx="21.200" cy="15.500" r="2.500" fill="#fff"/><circle cx="26.800" cy="15.500" r="2.500" fill="#fff"/><circle cx="21.600" cy="16" r="1.200" fill="#10284a"/><circle cx="26.400" cy="16" r="1.200" fill="#10284a"/><ellipse cx="24" cy="24.500" rx="21" ry="7" fill="#fffaf0" stroke="#ffc93c" stroke-width="2"/><path d="M5 23l6-2.500 1 7.500-5-1Z" fill="#e8502f"/><path d="M13 20l7-1 .5 10-6.500-1Z" fill="#1c4fa3"/><path d="M21.500 19h6l-.5 11h-5Z" fill="#ffc93c"/><path d="M28.500 19l7 1-1 8.500-6.500 1Z" fill="#12a5a8"/><path d="M37 20.500l6 2.500-2 4-5 1Z" fill="#f58a2c"/><path d="M22 34h4l1.500 7H31v5H17v-5h3.500Z" fill="#fff3d6"/><path d="M23 41h2v5h-2z" fill="#7a4f36"/></svg><span><strong>Verb Blaster</strong><small>The game. English verbs fall from the sky, and you type each one in Spanish before it lands. Choose your verbs and level, and earn stars and trophies on every verb.</small></span></button><p class="part-key"><span><kbd>⌘</kbd> + <kbd>A</kbd> <kbd>E</kbd> <kbd>I</kbd> <kbd>O</kbd> <kbd>U</kbd></span> types á é í ó ú while you play (Control on Windows)</p></section>
       <section class="part"><button class="part-main" data-go="tips"><i class="tips-tile" aria-hidden="true">ñ</i><span><strong>Language Tips</strong><small>Six short pages on how Spanish works, for when you want to know why.</small></span></button>
         <div class="part-pages">
@@ -374,7 +385,10 @@
   <script>
 // ---------- Spanish engine: verbs, conjugation with reasons, sound, objects, English ----------
 // Shared by every page and by Verb Blaster.
+// Two kinds of Spanish: 'es' (Spain) and 'ar' (Argentina). setRegion() at the bottom changes PRON, verbs, CORE and V in place.
+// AR is true for Argentina. Checked against the RAE's Diccionario panhispánico de dudas (voseo, conjugation models).
 const ES=(()=>{
+  let AR=false;const local=(spain,argentina)=>AR?argentina:spain;
   const PERSONS=['1sg','2sg','3sg','1pl','2pl','3pl'];
   const PRON={
     '1sg':{subject:'yo',english:'I',dir:'me',ind:'me',con:'conmigo',prep:'mí',en:'me',refl:'me'},
@@ -451,6 +465,13 @@ const ES=(()=>{
     {es:'caer',en:'fall',forms:['fall','falls','falling','fell','fallen'],objs:[]},
     {es:'conducir',en:'drive',forms:['drive','drives','driving','drove','driven'],objs:[]},
     {es:'construir',en:'build',forms:['build','builds','building','built','built'],objs:[]}];
+  // Argentina, word for word: beber is tomar there, so “grab” is agarrar, and conducir is manejar. Aquí is acá.
+  const SWAP={beber:{es:'tomar',en:'drink',forms:['drink','drinks','drinking','drank','drunk'],objs:['it']},
+    tomar:{es:'agarrar',en:'grab',forms:['grab','grabs','grabbing','grabbed','grabbed'],objs:[]},
+    conducir:{es:'manejar',en:'drive',forms:['drive','drives','driving','drove','driven'],objs:[]}};
+  const SPAIN={verbs:[...verbs],pron:{'2sg':PRON['2sg'],'2pl':PRON['2pl']}};
+  const ARG={verbs:verbs.map(v=>SWAP[v.es]||{...v,objs:v.objs.map(o=>Array.isArray(o)?[o[0].replace('aquí','acá'),o[1]]:o)}),
+    pron:{'2sg':{subject:'vos',english:'you',dir:'te',ind:'te',con:'con vos',prep:'vos',en:'you',refl:'te'},'2pl':{subject:'ustedes',english:'you all',dir:'los / las',ind:'les',con:'con ustedes',prep:'ustedes',en:'you all',refl:'se'}}};
   const CORE=verbs.slice(0,22); // the ones on the study pages
   const V=Object.fromEntries(verbs.map(v=>[v.es,v]));
 
@@ -486,7 +507,8 @@ const ES=(()=>{
     oír:{pres:['oig|o','oy|es','oy|e','o|ímos','o|ís','oy|en'],subj:['oig|a','oig|as','oig|a','oig|amos','oig|áis','oig|an'],
       why:{pres:'I takes a g, like traigo and caigo: <b>oigo</b>. Between vowels the i is written <b>y</b>: oyes, oye, oyen.'}},
     construir:{pres:['construy|o','construy|es','construy|e','constru|imos','constru|ís','construy|en'],subj:['construy|a','construy|as','construy|a','construy|amos','construy|áis','construy|an'],
-      why:{pres:'Verbs in -uir slip in a <b>y</b> wherever the stress lands on the stem. Nosotros and vosotros stress the ending, so they do without it.'}},
+      why:{pres:'Verbs in -uir slip in a <b>y</b> wherever the stress lands on the stem. Nosotros and vosotros stress the ending, so they do without it.',
+        ar:'Verbs in -uir slip in a <b>y</b> wherever the stress lands on the stem. Nosotros and vos stress the ending, so they do without it.'}},
     reír:{pres:['rí|o','rí|es','rí|e','re|ímos','re|ís','rí|en'],pret:['re|í','re|íste','ri|ó','re|ímos','re|ísteis','ri|eron'],subj:['rí|a','rí|as','rí|a','ri|amos','ri|áis','rí|an'],
       why:{pres:'The stressed e turns into <b>í</b>, as in pido from pedir. The accent keeps the two vowels apart.',pret:'Only he / she and they shift the vowel: e → <b>i</b>. One i is enough, so it’s <b>rió</b> and <b>rieron</b>.'}}};
   // Before an e, some last letters are respelled so the sound stays the same: busco but busqué, llego but llegué, empiezo but empecé.
@@ -494,22 +516,46 @@ const ES=(()=>{
   const soften=(v,s)=>fam(v)==='ar'?respell(s):s;
   const open=s=>/[aeo]$/.test(s),gliding=s=>open(s)||/[^gq]u$/.test(s); // le-er, constru-ir: a vowel meets the ending
   const b=s=>`<b>${s}</b>`,fam=v=>plain(v.slice(-2)),stem=v=>v.slice(0,-2);
+  const list=a=>a.filter((_,i)=>!AR||i!==4).map(x=>'-'+x).join(', '); // Argentina has no vosotros
   const BE_WHY={
     ser:'ser was stitched together from more than one Latin verb. That is why its forms look unrelated. Learn it whole.',
     ir:'ir comes from three different Latin verbs, so its forms look nothing like “ir”. Learn it whole.'};
   function cut(word,ends){const e=ends.find(x=>x&&word.endsWith(x)&&word.length>x.length);return e?[word.slice(0,-e.length),e]:[word,'']}
 
+  const conjugateSpain=verb=>{AR=false;try{return conjugate(verb,'pres','2sg').word}finally{AR=true}};
   // Returns the word, its labelled pieces, and why each piece looks the way it does.
-  function conjugate(verb,tense,person){
+  function conjugate(verb,tense,asked){
+    const person=AR&&asked==='2pl'?'3pl':asked; // ustedes takes the “they” forms
     const i=PERSONS.indexOf(person),f=fam(verb),st=stem(verb),parts=[],why=[],P=PRON[person];
     const put=(label,es)=>{if(es)parts.push({label,es})};
-    const done=()=>({word:parts.map(p=>p.es+(p.gap?' ':'')).join(''),parts,why,verb:V[verb]});
+    const done=()=>{group();return ({word:parts.map(p=>p.es+(p.gap?' ':'')).join(''),parts,why,verb:V[verb]})};
     const ending=(s,e,lab='Person ending')=>{put('Stem',s);put(lab,e)};
-    const whose=person==='1sg'?'I':person==='2sg'?'tú':person==='3sg'?'he / she':person==='1pl'?'we':person==='2pl'?'vosotros':'they';
+    const whose=person==='1sg'?'I':person==='2sg'?PRON['2sg'].subject:person==='3sg'?'he / she':person==='1pl'?'we':person==='2pl'?'vosotros':asked==='2pl'?'ustedes':'they';
+    const group=()=>{if(AR&&asked==='2pl')why.push(`Argentina says ${b('ustedes')} to any group, friends included, with the same form as “they”.`)};
+    const vos=AR&&asked==='2sg'&&(tense==='pres'&&!['ir','dar','ver','estar'].includes(verb)||tense==='imp');
+    if(vos){
+      if(tense==='pres'){
+        if(verb==='ser'){put('Whole word','sos');why.push(`${b('sos')} is the vos form of ser. Spain says eres.`,BE_WHY.ser)}
+        else{
+          const e={ar:'ás',er:'és',ir:'ís'}[f],x=conjugateSpain(verb);ending(st,e);
+          why.push(`Vos is easy: take ${b(verb)}, swap the final r for ${b('s')}, and stress the end: ${b(st+e)}.`);
+          if(x!==st+(f==='ar'?'as':'es'))why.push(`The stem stays plain, because the voice lands on the ending. In Spain, tú says ${x}.`);
+          else why.push(`In Spain, tú says ${x}.`);
+        }
+        why.push('Spanish uses this one form for habits (“I speak”) and often for right now (“I’m speaking”).');
+      }else{
+        if(NOIMP.includes(verb))return null;
+        if(verb==='ir'){put('Whole word','andá');why.push(`ir has no vos command of its own, so Argentina borrows one from andar (to walk): ${b('andá')}.`)}
+        else if(['ser','ver','dar'].includes(verb)){const w={ser:'sé',ver:'ve',dar:'da'}[verb];put('Command',w);why.push(`One syllable, and the same as in Spain: ${b(w)}.`)}
+        else{const e={ar:'á',er:'é',ir:'í'}[f];ending(st,e,'Command ending');why.push(`For a vos command, drop the final r of ${b(verb)} and stress the end: ${b(st+e)}. No irregular ones to learn, apart from ir (andá).`)}
+        why.push(`To say don’t, use ${b('no')} + the subjunctive, the same as in Spain: ${b('no '+conjugate(verb,'subj',asked).word)}.`);
+      }
+      return done();
+    }
     const own=OWN[verb]?.[tense];
     if(own){
       const [s,e]=own[i].split('|');ending(s,e);
-      if(OWN[verb].why[tense])why.push(OWN[verb].why[tense]);why.push(`The ${b('-'+e)} ending says ${whose}.`);
+      if(OWN[verb].why[tense])why.push(AR&&tense==='pres'&&OWN[verb].why.ar||OWN[verb].why[tense]);why.push(`The ${b('-'+e)} ending says ${whose}.`);
     }
     if(tense==='pres'&&!own){
       const e=REG.pres[f][i];
@@ -528,14 +574,14 @@ const ES=(()=>{
         else{ending(s,'o');why.push(verb==='traer'||verb==='caer'?`The I form slips in ${b('ig')}: ${b(w)}. Oír does the same: oigo.`:/zc$/.test(s)?`The I form turns c into ${b('zc')}: ${b(w)}. Most verbs in a vowel + -cer or -cir do this.`:verb==='seguir'?`The stressed e turns into ${b('i')}, and the u goes: it is only there to keep the g hard before e and i.`:verb==='elegir'?`The stressed e turns into ${b('i')}, and g is written ${b('j')} before o to keep its sound.`:verb==='hacer'?`Only the I form changes: hac- → ${b('hag-')}. The rest is regular: haces, hace…`:`The I form slips in a ${b('g')}: ${b(w)}. A small group does this: tengo, vengo, digo, hago, pongo, salgo.`);why.push(`${b('-o')} means I in nearly every present tense verb.`)}
       }else if(BOOT[verb]&&![3,4].includes(i)){
         const [,s,from,to]=BOOT[verb];ending(s,e);
-        why.push(`The stressed ${b(from)} stretches to ${b(to)}: ${st}- → ${b(s+'-')}. Why: the voice lands on that vowel here. With nosotros and vosotros the stress moves to the ending, so the vowel stays ${b(from)}.`);
+        why.push(`The stressed ${b(from)} stretches to ${b(to)}: ${st}- → ${b(s+'-')}. Why: the voice lands on that vowel here. With nosotros and ${local('vosotros','vos')} the stress moves to the ending, so the vowel stays ${b(from)}.`);
         why.push(`The ${b('-'+e)} ending says ${whose}.`);
       }else{
         ending(st,e);
         why.push(`Drop ${b('-'+f)} and add ${b('-'+e)}, which says ${whose}. That is why Spanish can leave out the pronoun.`);
         if(BOOT[verb])why.push(`No vowel change here: the stress falls on the ending, so the stem keeps its plain ${b(BOOT[verb][2])}.`);
         if(i===4)why.push(`Vosotros carries the stress on its ending, so it gets an accent: ${b('-'+e)}.`);
-        if(f==='ir'&&(i===3||i===4))why.push('This is the only place where -ir and -er verbs differ in the present: -imos and -ís against -emos and -éis.');
+        if(f==='ir'&&(i===3||i===4))why.push(local('This is the only place where -ir and -er verbs differ in the present: -imos and -ís against -emos and -éis.','-ir and -er verbs differ in only two places in the present: -imos against -emos, and vos -ís against -és.'));
       }
       why.push('Spanish uses this one form for habits (“I speak”) and often for right now (“I’m speaking”).');
     }
@@ -544,7 +590,7 @@ const ES=(()=>{
         let s=STRONG[verb],e=REG.strong[i];if(verb==='hacer'&&i===2)s='hiz';const j=/j$/.test(s);if(j&&i===5)e='eron';
         ending(s,e);
         why.push(`The past has its own stem: ${st}- → ${b(STRONG[verb]+'-')}. Learn it once and all six persons follow.`);
-        why.push(`These special stems take unstressed endings, so ${b('no accents')}: -e, -iste, -o, -imos, -isteis, -ieron.`);
+        why.push(`These special stems take unstressed endings, so ${b('no accents')}: ${list(REG.strong)}.`);
         if(s==='hiz')why.push(`c becomes ${b('z')} before o to keep the same sound: hice, but ${b('hizo')}.`);
         if(j&&i===5)why.push(`After j, the i of -ieron disappears: ${b(s+'eron')}, not ${s}ieron.`);
         if(verb==='saber')why.push(`In this past, saber means the moment you learned something: ${b('supe')} = I found out. For “I knew”, use the other past: sabía.`);
@@ -558,12 +604,12 @@ const ES=(()=>{
         let e=REG.pret[f][i],s=SLIDE[verb]&&(i===2||i===5)?SLIDE[verb][0]:st;const glide=f!=='ar'&&gliding(st);
         if(glide){e=i===2?'yó':i===5?'yeron':open(st)?e.replace(/^i/,'í'):e}
         if(i===0)s=soften(verb,s);const spelled=s!==st&&f==='ar';ending(s,e);
-        if(spelled)why.push(`Only the spelling changes: before e, ${st.at(-1)} is written ${b(s.slice(st.length-1))} to keep the ${RESPELL.find(x=>x[0].test(st))[2]} sound.`);
+        if(spelled)why.push(`Only the spelling changes: before e, ${st.at(-1)} is written ${b(s.slice(st.length-1))} to keep the ${(k=>AR&&k==='th'?'s':k)(RESPELL.find(x=>x[0].test(st))[2])} sound.`);
         if(glide&&(i===2||i===5))why.push(`An i between two vowels is written ${b('y')}: ${b(s+e)}.`);
         else if(glide&&open(st)&&i)why.push(`The ${b('í')} takes an accent, which keeps it a separate beat from the ${st.at(-1)}.`);
         if(verb==='conocer')why.push(`In this past, conocer means the first time: ${b('conocí')} = I met. “I knew” is conocía.`);
-        why.push(`Finished, one-time actions take these endings: -${f} verbs use ${b(REG.pret[f].map(x=>'-'+x).join(', '))}.`);
-        if(i===0||i===2)why.push(`The accent matters: it moves the stress to the end. ${f==='ar'?`${b(st+'o')} = I ${V[verb].forms[0]}, but ${b(st+'ó')} = he / she ${V[verb].forms[3]}.`:`Say ${b(s+e)} with the weight on the last vowel.`}`);
+        why.push(`Finished, one-time actions take these endings: -${f} verbs use ${b(list(REG.pret[f]))}.`);
+        if(i===0||i===2)why.push(`The accent matters: it moves the stress to the end. ${f==='ar'?`${b(conjugate(verb,'pres','1sg').word)} = I ${V[verb].forms[0]}, but ${b(st+'ó')} = he / she ${V[verb].forms[3]}.`:`Say ${b(s+e)} with the weight on the last vowel.`}`);
         if(s!==st&&!spelled)why.push(`Only he / she and they shift the vowel: ${SLIDE[verb][1]} → ${b(SLIDE[verb][2])}. It happens to -ir verbs that also change in the present.`);
         if(i===3&&f!=='er')why.push(`${b(s+e)} is the same word in the present. A time word such as ayer (yesterday) makes it clear.`);
       }
@@ -582,7 +628,7 @@ const ES=(()=>{
     if(tense==='fut'||tense==='cond'){
       const s=FUT[verb]||verb,e=REG[tense][i];put(FUT[verb]&&!/ír$/.test(verb)?'Short infinitive':'Whole infinitive',s);put('Person ending',e);
       why.push(/[íÍ]r$/.test(verb)?`The ending goes on the whole infinitive, which loses its accent because the stress moves on: ${verb} → ${b(s+'-')}.`:FUT[verb]?`The infinitive is squeezed: ${verb} → ${b(s+'-')}. `+({tener:'The e drops out and a d slips in, because n + r is hard to say.',venir:'The i drops out and a d slips in, because n + r is hard to say.',poder:'The e drops out.',saber:'The e drops out.',poner:'The e drops out and a d slips in, because n + r is hard to say.',salir:'The i drops out and a d slips in, because l + r is hard to say.',querer:'The e drops out, leaving a strong double r. With one r it would be another tense.',hacer:'The -ce- drops out.',decir:'The -ec- drops out.'}[verb]):`Nothing is removed: the ending goes on the ${b('whole infinitive')}, ${verb} + ${e}.`);
-      if(tense==='fut'){why.push(`All verbs share one set of endings: ${b('-é, -ás, -á, -emos, -éis, -án')}. They come from haber (he, has, ha…), as if saying “to ${V[verb].forms[0]} I have”.`);if(i!==3)why.push('The stress lands on the ending, so it carries an accent. Only -emos doesn’t need one.')}
+      if(tense==='fut'){why.push(`All verbs share one set of endings: ${b(list(REG.fut))}. They come from haber (he, has, ha…), as if saying “to ${V[verb].forms[0]} I have”.`);if(i!==3)why.push('The stress lands on the ending, so it carries an accent. Only -emos doesn’t need one.')}
       else why.push(`“Would” uses the ${b('future stem')} with the -ía endings of the “used to” past. Same stem changes, no new ones to learn.`);
     }
     if(tense==='prog'){
@@ -597,7 +643,7 @@ const ES=(()=>{
       parts.push({label:'haber',es:['he','has','ha','hemos','habéis','han'][i],gap:true});if(PART[verb])put('Irregular participle',p);else ending(p.slice(0,-3),p.slice(-3),'-ado / -ido piece');
       why.push(`${b('haber')} is the “have” of tenses. tener is for owning things.`);
       if(PART[verb])why.push(`${b(p)} is irregular. The common ones to know: hecho, dicho, visto, escrito, puesto, abierto, vuelto.`);
-      why.push('In Spain this is the usual past for today: hoy he comido aquí. In most of Latin America people say comí instead.');
+      why.push(local('In Spain this is the usual past for today: hoy he comido aquí. In most of Latin America people say comí instead.','You’ll read this more than you’ll hear it. In Argentina people normally use the simple past, even for today: hoy comí acá.'));
     }
     if(tense==='going'){
       parts.push({label:'ir',es:IRR.pres.ir[i],gap:true},{label:'Link word',es:'a',gap:true});put('Infinitive',verb);
@@ -649,7 +695,7 @@ const ES=(()=>{
   }
   // Game spelling: simple letters an English speaker can type. hacer = a-THER
   function sayUnits(u,next){const c=u,soft='eéiíY'.includes(next||' ');
-    return {C:'ch',L:'y',R:'rr',K:'k',G:'g',Y:'i',ñ:'ny',h:'',v:'b',z:'th',j:'h',c:soft?'th':'k',g:soft?'h':'g',ü:'u'}[c]??plain(c)}
+    return {C:'ch',L:local('y','sh'),y:local('y','sh'),R:'rr',K:'k',G:'g',Y:'i',ñ:'ny',h:'',v:'b',z:local('th','s'),j:'h',c:soft?local('th','s'):'k',g:soft?'h':'g',ü:'u'}[c]??plain(c)}
   function sound(word){
     return word.split(' ').map(w=>{const s=syllables(w),k=stress(w),flat=s.flat();let n=0;
       return s.map((x,i)=>{const t=x.map(c=>sayUnits(c,flat[++n])).join('');return i===k&&s.length>1?t.toUpperCase():t}).filter(Boolean).join('-')}).join(' ');
@@ -671,13 +717,13 @@ const ES=(()=>{
     const re=u.map((c,i)=>{const nx=u[i+1]||' ',soft='eéiíY'.includes(nx);
       if('áéíóú'.includes(c))return strict?c:`[${c}${plain(c)}]`;
       if(c==='i')return vowel(nx)?'[iy]':'i';if(c==='u'||c==='ü')return vowel(nx)?'[uüw]':'[uü]';
-      return {C:'ch',L:'(?:ll|y|ly)',R:'rr?',K:'(?:qu|k|c)',G:'gu?',Y:'[yi]',ñ:'(?:ñ|ny|ni|n)',h:'h?',v:'[vb]',b:'[bv]',z:'(?:z|th|s)',s:'s',j:'[jh]',c:soft?'(?:c|th|z|s)':'[ck]',g:soft?'[ghj]':'g',r:'r'}[c]||(c===' '?'[ -]?':c)}).join('');
+      return {C:'ch',L:local('(?:ll|y|ly)','(?:ll|y|sh|zh)'),y:local('y','(?:y|ll|sh|zh)'),R:'rr?',K:'(?:qu|k|c)',G:'gu?',Y:'[yi]',ñ:'(?:ñ|ny|ni|n)',h:'h?',v:'[vb]',b:'[bv]',z:local('(?:z|th|s)','(?:z|s|c)'),s:'s',j:'[jh]',c:soft?local('(?:c|th|z|s)','(?:c|s|z)'):'[ck]',g:soft?'[ghj]':'g',r:'r'}[c]||(c===' '?'[ -]?':c)}).join('');
     return new RegExp('^'+re+'$');
   }
   // Attach pronouns to a command and add the accent that keeps the stress where it was: da + me + lo = dámelo
   function attach(word,prons){
     if(!prons.length)return word;const drop=word.endsWith('mos')&&prons[0]==='se'?1:0,joined=word+prons.join('').slice(drop); // pidamos + se = pidámoselo
-    if(/[áéíóú]/.test(word)&&syllables(word).length>1)return joined;
+    if(!AR&&/[áéíóú]/.test(word)&&syllables(word).length>1)return joined; // vos commands lose their accent: hablá + me = hablame
     const k=stress(word),base=plain(word)===word?joined:plain(word)+prons.join('').slice(drop);
     if(stress(base)===k)return base;
     return accent(base,k);
@@ -698,9 +744,9 @@ const ES=(()=>{
       if(kind==='it'){out.push({key:'it',before:['lo'],en:'it',label:'lo — it',note:`${b('lo')} (it) jumps in ${b('front')} of the verb. For a feminine noun, like la casa, it becomes ${b('la')}.`});return}
       PERSONS.forEach(p=>{
         if(clash(p,person))return;const o=PRON[p],en=o.en;
-        if(kind==='people'){const w=p==='3sg'?'la':p==='3pl'?'los':o.dir,e=p==='3sg'?'her':en;out.push({key:p,before:[w],en:e,people:true,label:`${w} — ${e}`,note:`${b(w)} (${e}) goes ${b('before')} the verb. English puts it after, Spanish in front.`+(p==='3sg'?' Him is lo. In Spain you’ll also hear le for a man.':'')})}
-        if(kind==='con'){const w=p==='3sg'?'con ella':p==='3pl'?'con ellos':o.con,e=p==='3sg'?'her':en;out.push({key:p,after:w,en:`${v.link} ${e}`,label:`${w} — ${v.link} ${e}`,note:p==='1sg'||p==='2sg'?`con + ${p==='1sg'?'mí':'ti'} fuse into one word: ${b(w)}.`:`After ${b('con')}, the pronoun follows the verb: ${b(w)}.`})}
-        if(kind==='give'){const third=p[0]==='3',w=third?'se':o.ind,e=p==='3sg'?'him / her':en,to=verb==='comprar'?'for':'to';out.push({key:'g'+p,before:[w,'lo'],en:verb==='pedir'?`${e} for it`:`it ${to} ${e}`,tell:true,label:`${w} lo — ${verb==='pedir'?`${e} for it`:`it ${to} ${e}`}`,note:third?`le + lo would clash, so le turns into ${b('se')}: ${b('se lo')}. It has nothing to do with reflexive se.`:`Two pronouns, always in this order: ${b('person first, then thing')}. ${w} (${to} ${e}) + lo (it).`})}
+        if(kind==='people'){const w=p==='3sg'?'la':o.dir.startsWith('los')?'los':o.dir,e=p==='3sg'?'her':en;out.push({key:p,before:[w],en:e,people:true,label:`${w} — ${e}`,note:`${b(w)} (${e}) goes ${b('before')} the verb. English puts it after, Spanish in front.`+(p==='3sg'?' Him is lo.'+local(' In Spain you’ll also hear le for a man.',''):'')})}
+        if(kind==='con'){const w=p==='3sg'?'con ella':p==='3pl'?'con ellos':o.con,e=p==='3sg'?'her':en;out.push({key:p,after:w,en:`${v.link} ${e}`,label:`${w} — ${v.link} ${e}`,note:p==='1sg'||p==='2sg'&&!AR?`con + ${p==='1sg'?'mí':'ti'} fuse into one word: ${b(w)}.`:`After ${b('con')}, the pronoun follows the verb: ${b(w)}.`})}
+        if(kind==='give'){const third=o.ind[0]==='l',w=third?'se':o.ind,e=p==='3sg'?'him / her':en,to=verb==='comprar'?'for':'to';out.push({key:'g'+p,before:[w,'lo'],en:verb==='pedir'?`${e} for it`:`it ${to} ${e}`,tell:true,label:`${w} lo — ${verb==='pedir'?`${e} for it`:`it ${to} ${e}`}`,note:third?`le + lo would clash, so le turns into ${b('se')}: ${b('se lo')}. It has nothing to do with reflexive se.`:`Two pronouns, always in this order: ${b('person first, then thing')}. ${w} (${to} ${e}) + lo (it).`})}
       });
     });
     return out;
@@ -723,7 +769,7 @@ const ES=(()=>{
     if(tense==='perf')return line(is3?'has':'have',` ${pp}${o}`);
     if(tense==='going')return line(am,` going to ${base}${o}`);
     if(tense==='subj'){const t=neg?english(verb,'pres',person,{neg,obj}):be?`${S} ${am}${o}`:can?`${S} can${o}`:`${S} ${is3?b3:base}${o}`;return `Hopefully ${person==='1sg'?t:t[0].toLowerCase()+t.slice(1)}`}
-    if(tense==='imp'){const x=`${base}${o}`,to={'2sg':'','3sg':' (polite, usted)','2pl':' (to several friends)','3pl':' (to several people, ustedes)'}[person];if(person==='1pl')return `Let’s ${neg?'not ':''}${x}!`;return `${neg?`Don’t ${x}`:cap(x)}!${to}`}
+    if(tense==='imp'){const x=`${base}${o}`,to={'2sg':'','3sg':' (polite, usted)','2pl':local(' (to several friends)',' (to several people, ustedes)'),'3pl':' (to several people, ustedes)'}[person];if(person==='1pl')return `Let’s ${neg?'not ':''}${x}!`;return `${neg?`Don’t ${x}`:cap(x)}!${to}`}
   }
 
   // ---------- Whole phrases ----------
@@ -742,15 +788,21 @@ const ES=(()=>{
     if(q)why.push(`No extra words and no new order needed: a question is the same phrase with a rising voice, and ${b('¿ ?')} on both ends in writing.`);
     return {es,en,why,c,obj:o,sub,ph:phon(es)};
   }
+  function setRegion(r){
+    AR=r==='ar';const x=AR?ARG:SPAIN;Object.assign(PRON,x.pron);verbs.splice(0,verbs.length,...x.verbs);CORE.splice(0,CORE.length,...verbs.slice(0,22));
+    for(const k in V)delete V[k];verbs.forEach(v=>V[v.es]=v);
+  }
   const fold=s=>plain(s.toLowerCase().normalize('NFC')).replace(/ñ|n\u0303/g,'n').replace(/[^a-z]/g,'');
-  return {PERSONS,PRON,verbs,CORE,V,TENSES,REG,conjugate,sound,phon,heard,objects,english,phrase,fold,stem,fam,NOIMP,attach,syllables,stress,cap,plain};
+  return {get region(){return AR?'ar':'es'},setRegion,PERSONS,PRON,verbs,CORE,V,TENSES,REG,conjugate,sound,phon,heard,objects,english,phrase,fold,stem,fam,NOIMP,attach,syllables,stress,cap,plain};
 })();
 
 // ---------- Language Tips: the six study pages (ids page7, page1 to page5, in that order) ----------
-(()=>{
+// Built again whenever the Spain / Argentina switch changes. local(a, b) gives Spain's text or Argentina's.
+(()=>{const build=()=>{
+  const local=(spain,argentina)=>ES.region==='ar'?argentina:spain;
   const $=id=>document.getElementById(id),{PERSONS,PRON,V,TENSES}=ES,verbs=ES.CORE;
   const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-  const personLabel={'1sg':'I (yo)','2sg':'you (tú)','3sg':'he / she (él / ella)','1pl':'we (nosotros)','2pl':'you all (vosotros)','3pl':'they (ellos / ellas)'};
+  const personLabel=Object.fromEntries(PERSONS.map(p=>[p,`${PRON[p].english} (${PRON[p].subject})`]));
   const row=(cells)=>`<tr>${cells.map(c=>`<td>${c}</td>`).join('')}</tr>`;
   const w=(v,t,p)=>ES.conjugate(v,t,p).word;
   function radios(id,items,sel,onPick){
@@ -784,17 +836,17 @@ const ES=(()=>{
     return wordTiles(out);
   }
 
-  // ---------- Pronunciation. Letter: how the app spells its sound, how to say it, example word, meaning. Sounds follow Spain. ----------
+  // ---------- Pronunciation. Letter: how the app spells its sound, how to say it, example word, meaning. ----------
   {
     const NEW={
       'Ñ ñ':['ny','ny as in “canyon”','niño','child'],
       'Á É Í Ó Ú':['louder','The same vowels as without the mark. It only says: stress this part.','café','coffee'],
       'Ü ü':['w','The two dots mean “say this u”. Only in güe and güi.','pingüino','penguin'],
-      'LL ll':['y','y as in “yes”','calle','street'],
+      'LL ll':local(['y','y as in “yes”','calle','street'],['sh','sh as in “shoe”. This is the sound of Buenos Aires.','calle','street']),
       'RR rr':['rr','A long roll of the tongue. A single r at the start of a word sounds the same.','perro','dog'],
       'QU, GU':['k, g','Before e or i the u is silent: que is keh, gui is ghee.','queso','cheese']};
     const DIFF={
-      'C c':['k or th','k as in “cat”. Before e or i, th as in “thin”.','cena','dinner'],
+      'C c':local(['k or th','k as in “cat”. Before e or i, th as in “thin”.','cena','dinner'],['k or s','k as in “cat”. Before e or i, s as in “song”.','cena','dinner']),
       'G g':['g or h','g as in “go”. Before e or i, a rough h.','gente','people'],
       'H h':['silent','Never said.','hola','hello'],
       'I i':['ee','ee as in “cheese”, but short','vino','wine'],
@@ -802,14 +854,16 @@ const ES=(()=>{
       'R r':['r','A quick tap of the tongue, like the tt in American “better”. Rolled at the start of a word.','pero','but'],
       'U u':['oo','oo as in “tool”, but short. Never “you”.','luna','moon'],
       'V v':['b','Exactly like b','vaca','cow'],
-      'Z z':['th','th as in “thin”','zapato','shoe']};
+      'Z z':local(['th','th as in “thin”','zapato','shoe'],['s','s as in “song”, never z','zapato','shoe']),
+      ...local({},{'S s':['s','s as in “song”. Before another consonant it often fades to a soft breath: está sounds like eh-TAH.','sol','sun'],'Y y':['sh','sh as in “shoe”, like ll. Alone or at the end, ee.','yo','I']})};
     const SAME={
       'A a':['ah','a as in “father”','casa','house'],'B b':['b','b as in “boy”, softer between vowels','boca','mouth'],'D d':['d','d as in “dog”. Between vowels, like th in “this”.','dedo','finger'],
       'E e':['eh','e as in “red”','mesa','table'],'F f':['f','f as in “far”','fuego','fire'],'K k':['k','k as in “kit”. Rare, in borrowed words.','kilo','kilo'],'L l':['l','l as in “love”','libro','book'],
       'M m':['m','m as in “make”','mano','hand'],'N n':['n','n as in “nice”','noche','night'],'O o':['oh','o as in “more”, short and steady','ojo','eye'],'P p':['p','p as in “spin”, with no puff of air','pan','bread'],
       'Q q':['k','k as in “kit”. Always followed by a silent u.','quince','fifteen'],'S s':['s','s as in “song”, never z','sol','sun'],'T t':['t','t as in “stop”, with no puff of air','té','tea'],
       'W w':['w','w as in “web”. Rare, in borrowed words.','web','website'],'X x':['ks','ks as in “taxi”. In México it is a rough h.','taxi','taxi'],'Y y':['y','y as in “yes”. Alone or at the end, ee.','yo','I']};
-    const say={cena:'THEH-nah',taxi:'TAHK-see',pingüino:'peen-GWEE-noh',web:'web'};
+    if(ES.region==='ar'){delete SAME['S s'];delete SAME['Y y']}
+    const say={cena:local('THEH-nah','SEH-nah'),taxi:'TAHK-see',pingüino:'peen-GWEE-noh',web:'web'};
     const card=([l,[as,how,x,en]])=>`<div class="letter"><b>${l}</b><span class="abc-key">${as}</span><p>${how}</p><p class="eg"><strong>${x}</strong> <span class="abc-key">${say[x]||ES.phon(x)}</span> ${en}</p></div>`;
     for(const [id,set] of [['abcNew',NEW],['abcDiff',DIFF],['abcSame',SAME]])$(id).innerHTML=Object.entries(set).map(card).join('');
     const all={...NEW,...DIFF,...SAME};
@@ -823,7 +877,7 @@ const ES=(()=>{
     {name:'Who’s doing it',text:'The ending changes again to say who. Watch the vowel in the stem too: many verbs stretch it when the voice lands there (quiero, but queremos).',ex:{verb:'querer',object:'it',tense:'pres',person:'1pl'},fixed:{q:false,subject:false,time:null}},
     {name:'Yes / no questions',text:'Nothing moves and nothing is added. Say it with a rising voice, and write ¿ at the start as well as ? at the end.',ex:{verb:'hablar',object:'1sg',tense:'fut',person:'2sg',q:true},fixed:{subject:false,time:null}},
     {name:'Full sentence',text:'Put it all together. The subject pronoun is optional and adds emphasis. The time word has to fit the tense.',ex:{verb:'ver',object:'2sg',tense:'pret',person:'1sg',subject:true,time:'ayer',neg:true},fixed:{}}];
-  const TIMES={pres:[['ahora','now'],['hoy','today'],['siempre','always']],pret:[['ayer','yesterday'],['anoche','last night'],['la semana pasada','last week']],impf:[['antes','before'],['cada día','every day'],['siempre','always']],fut:[['mañana','tomorrow'],['luego','later'],['la semana que viene','next week']]};
+  const TIMES={pres:[['ahora','now'],['hoy','today'],['siempre','always']],pret:[['ayer','yesterday'],['anoche','last night'],['la semana pasada','last week']],impf:[['antes','before'],['cada día','every day'],['siempre','always']],fut:[['mañana','tomorrow'],local(['luego','later'],['después','later']),['la semana que viene','next week']]};
   const DEF={tense:'pres',person:'1sg',neg:false,q:false,subject:false,time:null,object:'none'};
   const st={level:Math.min(5,Math.max(1,+ls.get('es-level')||1)),verb:'querer',object:'2sg',tense:'pres',person:'1sg',neg:false,q:false,subject:false,time:null};
   const eff=()=>({...st,...LEVELS[st.level-1].fixed});
@@ -862,7 +916,7 @@ const ES=(()=>{
     $('wordsOut').innerHTML=tiles(s,d,time);$('whyOut').innerHTML=d.why.map(x=>`<li>${brief(x)}</li>`).join('');
   }
   const setLevel=n=>{st.level=Math.max(1,Math.min(5,n));ls.set('es-level',st.level);page1()};
-  $('levelTabs').addEventListener('click',e=>{const b=e.target.closest('[data-level]');if(b)setLevel(+b.dataset.level)});
+  $('levelTabs').onclick=e=>{const b=e.target.closest('[data-level]');if(b)setLevel(+b.dataset.level)};
   $('levelPrev').onclick=()=>setLevel(st.level-1);$('levelNext').onclick=()=>setLevel(st.level+1);
 
   // ---------- Pronouns and Endings: one idea per step, always six people in the same places ----------
@@ -881,15 +935,15 @@ const ES=(()=>{
     const pro=(f,k)=>{const [v,does,prep]=FORMS[f],word=PRON[k][f],x=word.split(' / ')[0];return card(prep+whom[k],word,ES.phon(word),`<strong>${f==='con'?`${v} ${x}`:`${x} ${v}`}</strong><br>${does}${prep}${{'3sg':'him','3pl':'them'}[k]||whom[k]}`)};
     const pair=(a,b)=>`<div class="six row2">${a}${b}</div>`,use=(name,job,rows)=>`<div class="who"><small>${job}</small><b>${name}</b>${rows.map(([x,y])=>`<p><strong>${x}</strong><br>${y}</p>`).join('')}</div>`;
     const STEPS=[
-      ['Who','Six words for who. For a polite “you”, say <b>usted</b> and use the he / she form.',()=>six(k=>card(who[k],PRON[k].subject,ES.phon(PRON[k].subject)))],
-      ['Building a verb','Two pieces: <b>the verb</b>, then <b>one ending</b> that says both when and who. That is why “yo” and “tú” are usually left out.',()=>ex('pres','1sg')+ex('pres','2sg')+ex('pret','1sg')],
+      ['Who',local('Six words for who. For a polite “you”, say <b>usted</b> and use the he / she form.','Six words for who. <b>Vos</b> is you, for a friend. <b>Ustedes</b> is you for any group, with the same endings as they. For a polite “you”, say <b>usted</b> and use the he / she form.'),()=>six(k=>card(who[k],PRON[k].subject,ES.phon(PRON[k].subject)))],
+      ['Building a verb',`Two pieces: <b>the verb</b>, then <b>one ending</b> that says both when and who. That is why “yo” and “${PRON['2sg'].subject}” are usually left out.`,()=>ex('pres','1sg')+ex('pres','2sg')+ex('pret','1sg')],
       ['Three families','The last two letters of a verb choose its endings: <b>-ar</b>, <b>-er</b> or <b>-ir</b>.',()=>`<h3>Present: three versions of “we”</h3>${fams('pres','1pl')}<h3>Past: -er and -ir share their endings</h3>${fams('pret','1sg')}`],
       ['Who endings','Learn one tense at a time.',()=>`<div class="tip-ex">${seg('tense',T4,tense)}${seg('family',[['hablar','-ar'],['comer','-er'],['vivir','-ir']],family)}</div>`+six(k=>card(`${who[k]} · ${PRON[k].subject}`,tint(family,tense,k),ES.phon(w(family,tense,k))))],
       ['Two pasts','Did it <b>happen</b>, or is it how things <b>used to be</b>?',()=>pair(use('hablé','it happened, and it’s over',[['Ayer hablé con Ana.','I spoke with Ana yesterday.'],['Comí a las dos.','I ate at two.']]),use('hablaba','it used to happen, or was going on',[['Antes hablaba mucho.','I used to talk a lot.'],['Comía cuando llamaste.','I was eating when you called.']]))],
-      ['Two words for “be”','<b>Ser</b> says who or what something is. <b>Estar</b> says where it is or how it is right now.',()=>pair(use('ser','who or what',[['Soy Ana.','I’m Ana.'],['Es aburrido.','He is boring.']]),use('estar','where or how',[['Estoy aquí.','I’m here.'],['Está aburrido.','He is bored.']]))],
+      ['Two words for “be”','<b>Ser</b> says who or what something is. <b>Estar</b> says where it is or how it is right now.',()=>pair(use('ser','who or what',[['Soy Ana.','I’m Ana.'],['Es aburrido.','He is boring.']]),use('estar','where or how',[[local('Estoy aquí.','Estoy acá.'),'I’m here.'],['Está aburrido.','He is bored.']]))],
       ['Me, you, them','',()=>seg('form',[['dir','me'],['ind','to me'],['con','with me']],form)+six(k=>pro(form,k))],
       ['One person at a time','Pick a person to see their four words together.',()=>seg('one',PERSONS.map(k=>[k,PRON[k].subject]),one)+`<div class="four">${card(who[one],PRON[one].subject,ES.phon(PRON[one].subject),`<strong>${PRON[one].subject.split(' / ')[0]} ${w('hablar','pres',one)}</strong><br>${en('hablar','pres',one)}`)}${['dir','ind','con'].map(f=>pro(f,one)).join('')}</div>`]];
-    const RULE={dir:'The little word goes <b>in front</b> of the verb. <b>Lo</b> is him or it, <b>la</b> is her.',ind:'Also in front of the verb. Only two are new: <b>le</b> and <b>les</b>.',con:'These go <b>after</b> the verb. Two are one word: <b>conmigo</b> and <b>contigo</b>.'};
+    const RULE={dir:'The little word goes <b>in front</b> of the verb. <b>Lo</b> is him or it, <b>la</b> is her.',ind:'Also in front of the verb. Only two are new: <b>le</b> and <b>les</b>.',con:'These go <b>after</b> the verb. '+local('Two are one word: <b>conmigo</b> and <b>contigo</b>.','One is a single word: <b>conmigo</b>.')};
     const draw=()=>{
       const [name,rule,body]=STEPS[step];
       $('tipTabs').innerHTML=STEPS.map((x,i)=>`<button role="tab" aria-selected="${i===step}" class="${i===step?'active':''}" data-step="${i}"><b>${i+1}</b><span>${x[0]}</span></button>`).join('');
@@ -904,21 +958,25 @@ const ES=(()=>{
   }
 
   // ---------- Page 3 ----------
-  const WATCH={hablar:'Regular. The model for -ar.',comer:'Regular. The model for -er.',vivir:'Regular. The model for -ir.',ir:'Irregular. Shares its past with ser.',ser:'Irregular. Shares its past with ir.',estar:'Accents: está, están. Past: estuv-.',tener:'tengo, then e → ie. Past: tuv-. Future: tendr-.',hacer:'hago. Past: hic-, but hizo. Future: har-.',querer:'e → ie. Past: quis-. Future: querr-.',ver:'veo. Past without accents: vi, vio.',beber:'Regular, just like comer.',dormir:'o → ue. Past: durmió, durmieron.',trabajar:'Regular, just like hablar.',entender:'e → ie. Regular past.',dar:'doy. Its past looks like an -er verb: di, dio.',decir:'digo, then e → i. Past: dij-. Future: dir-.',poder:'o → ue. Past: pud-. Future: podr-.',saber:'sé. Past: sup- (found out). Future: sabr-.',venir:'vengo, then e → ie. Past: vin-. Future: vendr-.',pedir:'e → i. Past: pidió, pidieron.',amar:'Regular, just like hablar.',comprar:'Regular, just like hablar.'};
+  const WATCH={hablar:'Regular. The model for -ar.',comer:'Regular. The model for -er.',vivir:'Regular. The model for -ir.',ir:'Irregular. Shares its past with ser.',ser:'Irregular. Shares its past with ir.',estar:'Accents: está, están. Past: estuv-.',tener:'tengo, then e → ie. Past: tuv-. Future: tendr-.',hacer:'hago. Past: hic-, but hizo. Future: har-.',querer:'e → ie. Past: quis-. Future: querr-.',ver:'veo. Past without accents: vi, vio.',beber:'Regular, just like comer.',tomar:'Regular, just like hablar.',dormir:'o → ue. Past: durmió, durmieron.',trabajar:'Regular, just like hablar.',entender:'e → ie. Regular past.',dar:'doy. Its past looks like an -er verb: di, dio.',decir:'digo, then e → i. Past: dij-. Future: dir-.',poder:'o → ue. Past: pud-. Future: podr-.',saber:'sé. Past: sup- (found out). Future: sabr-.',venir:'vengo, then e → ie. Past: vin-. Future: vendr-.',pedir:'e → i. Past: pidió, pidieron.',amar:'Regular, just like hablar.',comprar:'Regular, just like hablar.'};
   const toEn=v=>`to ${v.en}${v.en==='be'?` (${v.hint})`:''}`;
   $('verbListTable').innerHTML=verbs.map(v=>row([`<strong>${v.es}</strong>`,toEn(v),['pres','pret','impf','fut'].map(t=>w(v.es,t,'1sg')).join(' · '),WATCH[v.es]])).join('');
   $('patternTable').innerHTML=[['Present',{tense:'pres'}],['Finished past, negative',{tense:'pret',neg:true}],['Used to',{tense:'impf'}],['Future question',{tense:'fut',person:'2sg',q:true}],['Right now',{tense:'prog'}],['Command',{tense:'imp',person:'2sg'}],['Negative command',{tense:'imp',person:'2sg',neg:true}]].map(([l,x])=>{const r=ES.phrase({verb:'hacer',person:'1sg',object:'it',...x});return row([l,`<strong>${ES.cap(r.es)}</strong>`,r.en,x.neg&&x.tense==='imp'?'no + lo + hag + as':[x.neg?'no':'',x.tense==='imp'?'':'lo',...r.c.parts.map(p=>p.es),x.tense==='imp'?'lo':''].filter(Boolean).join(' + ')])}).join('');
 
   // ---------- Page 4: Spanish, meaning, note. Pronunciation is worked out from the spelling. ----------
+  // Where Argentina says it another way: [Spanish, meaning, note].
+  const ARG={'Hasta luego':['Chau','Bye'],'Buenos días':['Buen día','Good morning'],'¿Cómo estás?':['¿Cómo andás?','How are you?'],'¿Qué haces?':['¿Qué hacés?'],'¿Y tú?':['¿Y vos?'],'Vale':['Dale','Okay / sure'],'Perdona':['Disculpá'],'La comida':['El almuerzo','Lunch'],'Encantado':['Mucho gusto','Nice to meet you'],'Encantada':['¡Qué lindo!','How lovely!'],'Cuídate':['Cuidate'],
+    '¿Cómo te llamas?':['¿Cómo te llamás?'],'¿De dónde eres?':['¿De dónde sos?'],'Eres muy dulce.':['Sos muy dulce.'],'Estás muy guapa hoy.':['Estás muy linda hoy.'],'Estás muy guapo hoy.':['Estás muy lindo hoy.'],'Me encanta hablar contigo.':['Me encanta hablar con vos.'],'Me lo paso muy bien contigo.':['La paso muy bien con vos.','','Very natural in Argentina.'],'Pienso en ti.':['Pienso en vos.'],'Te echo de menos.':['Te extraño.','','The everyday way to say it.'],'Tienes unos ojos preciosos.':['Tenés unos ojos hermosos.'],'Te amo.':['Te amo.','','Deeper and more romantic.'],'Eres muy importante para mí.':['Sos muy importante para mí.']};
+  const here=rows=>rows.map(r=>{const x=ES.region==='ar'&&ARG[r[0]];return x?r.map((t,i)=>x[i]||t):r});
   const GROUPS=[[
     ['Greetings',[['Hola','Hi / hello'],['Buenos días','Good morning'],['Buenas tardes','Good afternoon'],['Buenas noches','Good evening / good night'],['Hasta luego','See you later'],['Hasta mañana','See you tomorrow']]],
     ['Checks and conversation',[['¿Qué tal?','How’s it going?'],['¿Cómo estás?','How are you?'],['Muy bien.','Very well.'],['¿Estás bien?','Are you okay?'],['¿Qué haces?','What are you doing?'],['¿Y tú?','And you?']]],
     ['Quick basics',[['Sí','Yes'],['No','No'],['Vale','Okay (Spain)'],['Por favor','Please'],['Gracias','Thank you'],['Perdona','Sorry / excuse me']]]],[
     ['Times of day',[['Hoy','Today'],['Mañana','Tomorrow / morning'],['Tarde','Afternoon / late'],['Noche','Night']]],
     ['Meals',[['El desayuno','Breakfast'],['La comida','Lunch, the big meal in Spain'],['La cena','Dinner'],['¡Buen provecho!','Enjoy your meal']]],
-    ['Sweet phrases',[['Dulces sueños','Sweet dreams'],['Encantado','Nice to meet you (a man speaking)'],['Encantada','Nice to meet you (a woman speaking)'],['Cuídate','Take care']]]]];
-  const BASIC=[['¿Qué tal el día?','How’s your day?'],['Estoy bien, gracias.','I’m good, thanks.'],['De nada.','You’re welcome.'],['¿Cómo te llamas?','What’s your name?'],['Me llamo Ana.','My name is Ana.'],['¿De dónde eres?','Where are you from?'],['No entiendo.','I don’t understand.'],['Más despacio, por favor.','Slower, please.'],['¿Cómo se dice?','How do you say it?'],['Quiero un café, por favor.','I’d like a coffee, please.'],['La cuenta, por favor.','The bill, please.'],['¿Dónde está el baño?','Where is the bathroom?'],['Nos vemos pronto.','See you soon.']];
-  const FLIRTY=[['Eres muy dulce.','You’re very sweet.','Warm and simple.'],['Me gusta tu sonrisa.','I like your smile.','Literally “your smile pleases me”. Sweet and safe.'],['Estás muy guapa hoy.','You look lovely today. (to a woman)','Estar, not ser: how you look right now.'],['Estás muy guapo hoy.','You look handsome today. (to a man)','Same phrase with -o.'],['Me encanta hablar contigo.','I love talking with you.','An excellent early compliment.'],['Me lo paso muy bien contigo.','I have a great time with you.','Very natural in Spain.'],['Pienso en ti.','I’m thinking of you.','Pensar takes en, not “of”.'],['Te echo de menos.','I miss you.','Spain. In Latin America: te extraño.'],['Me alegro de verte.','I’m glad to see you.','For friends too.'],['Tienes unos ojos preciosos.','You have beautiful eyes.','Romantic. Use sincerely.'],['Te quiero.','I love you.','For partners, family and close friends.'],['Te amo.','I love you, deeply.','Rarer and more intense in Spain.'],['Eres muy importante para mí.','You’re very important to me.','Heartfelt. For someone you know well.']];
+    ['Sweet phrases',[['Dulces sueños','Sweet dreams'],['Encantado','Nice to meet you (a man speaking)'],['Encantada','Nice to meet you (a woman speaking)'],['Cuídate','Take care']]]]].map(g=>g.map(([n,rows])=>[n,here(rows)]));
+  const BASIC=here([['¿Qué tal el día?','How’s your day?'],['Estoy bien, gracias.','I’m good, thanks.'],['De nada.','You’re welcome.'],['¿Cómo te llamas?','What’s your name?'],['Me llamo Ana.','My name is Ana.'],['¿De dónde eres?','Where are you from?'],['No entiendo.','I don’t understand.'],['Más despacio, por favor.','Slower, please.'],['¿Cómo se dice?','How do you say it?'],['Quiero un café, por favor.','I’d like a coffee, please.'],['La cuenta, por favor.','The bill, please.'],['¿Dónde está el baño?','Where is the bathroom?'],['Nos vemos pronto.','See you soon.']]);
+  const FLIRTY=here([['Eres muy dulce.','You’re very sweet.','Warm and simple.'],['Me gusta tu sonrisa.','I like your smile.','Literally “your smile pleases me”. Sweet and safe.'],['Estás muy guapa hoy.','You look lovely today. (to a woman)','Estar, not ser: how you look right now.'],['Estás muy guapo hoy.','You look handsome today. (to a man)','Same phrase with -o.'],['Me encanta hablar contigo.','I love talking with you.','An excellent early compliment.'],['Me lo paso muy bien contigo.','I have a great time with you.','Very natural in Spain.'],['Pienso en ti.','I’m thinking of you.','Pensar takes en, not “of”.'],['Te echo de menos.','I miss you.','Spain. In Latin America: te extraño.'],['Me alegro de verte.','I’m glad to see you.','For friends too.'],['Tienes unos ojos preciosos.','You have beautiful eyes.','Romantic. Use sincerely.'],['Te quiero.','I love you.','For partners, family and close friends.'],['Te amo.','I love you, deeply.','Rarer and more intense in Spain.'],['Eres muy importante para mí.','You’re very important to me.','Heartfelt. For someone you know well.']]);
   const ptable=(rows,heads)=>`<table style="margin-top:var(--space-3)">${heads?`<thead><tr>${heads.map(h=>`<th>${h}</th>`).join('')}</tr></thead>`:''}<tbody>${rows.map(([a,b,c])=>row([a,b,ES.phon(a),...(c?[c]:[])])).join('')}</tbody></table>`;
   $('phraseTables').innerHTML=`<div class="panel"><h3>Words and phrases by group</h3>${GROUPS.map((g,i)=>`<div class="three-col ${i?'section-gap':''}" ${i?'':'style="margin-top:var(--space-4)"'}>${g.map(([n,r])=>`<div class="mini"><strong>${n}</strong>${ptable(r)}</div>`).join('')}</div>`).join('')}</div>
     <div class="panel"><h3>Basic phrases</h3>${ptable(BASIC,['Spanish','Meaning','Easy pronunciation'])}</div><div class="panel"><h3>Flirty and cute phrases</h3>${ptable(FLIRTY,['Spanish','Natural meaning','Easy pronunciation','Tone / when to use'])}</div>`;
@@ -935,7 +993,7 @@ const ES=(()=>{
   const load=k=>{const d=flash.decks[k];d.cards=[...cardsFor(k,d.set)];d.i=0;showCard(k)},flip=k=>$(k+'Card').classList.toggle('flipped'),step=(k,n)=>{flash.decks[k].i+=n;showCard(k)};
   $('pSet').innerHTML=['All',...new Set(phraseCards.map(c=>c.type))].map((g,i)=>`<button data-set="${g}" class="${i?'':'active'}">${g}</button>`).join('');
   ['v','p'].forEach(k=>{
-    $(k+'Deck').addEventListener('pointerdown',()=>flash.active=k);$(k+'Card').onclick=()=>flip(k);$(k+'Card').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();flip(k)}};
+    $(k+'Deck').onpointerdown=()=>{flash.active=k};$(k+'Card').onclick=()=>flip(k);$(k+'Card').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();flip(k)}};
     $(k+'Flip').onclick=()=>flip(k);$(k+'Next').onclick=()=>step(k,1);$(k+'Prev').onclick=()=>step(k,-1);
     $(k+'Shuffle').onclick=()=>{const c=flash.decks[k].cards;for(let i=c.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[c[i],c[j]]=[c[j],c[i]]}flash.decks[k].i=0;showCard(k)};
     $(k+'Set').onclick=e=>{const b=e.target.closest('button');if(!b)return;flash.decks[k].set=b.dataset.set;$(k+'Set').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));load(k)};load(k)});
@@ -945,15 +1003,15 @@ const ES=(()=>{
 
   // ---------- Page 5 ----------
   const FORMS=['going','prog','perf','cond','subj','imp'],f5={verb:'hablar',form:'going',object:'2sg',person:'1sg',neg:false,q:false};
-  const NOTE={going:'<strong>Going to: ir + a + verb</strong>The future you’ll hear most. Voy a comer = I’m going to eat. ¡Vamos a comer! can also mean “Let’s eat!”',prog:'<strong>Right now: estar + -ando / -iendo</strong>For this very moment. English uses “I’m …ing” for plans too (“I’m eating with Ana tomorrow”), but Spanish doesn’t: say mañana como con Ana.',perf:'<strong>Have done: haber + -ado / -ido</strong>In Spain, use it for anything within “today”, “this week” or “ever”: hoy he dormido mal. Yesterday switches to the finished past: ayer dormí mal.',cond:'<strong>Would: future stem + -ía</strong>For imagining, and for being polite: ¿Podrías ayudarme? = Could you help me? Me gustaría un café = I’d like a coffee.',subj:'<strong>Subjunctive: not a fact, a wish</strong>Spanish marks what you hope, want or doubt. Sé que vienes = I know you’re coming (fact). Quiero que vengas = I want you to come (wish). Ojalá comes from Arabic and always takes it.',imp:'<strong>Commands</strong>Pronouns stick to the end of a yes command (dímelo) and jump in front of a no command (no me lo digas). With friends, a command is normal and not rude. Add por favor or use ¿me das…? to soften it.'};
+  const NOTE={going:'<strong>Going to: ir + a + verb</strong>The future you’ll hear most. Voy a comer = I’m going to eat. ¡Vamos a comer! can also mean “Let’s eat!”',prog:'<strong>Right now: estar + -ando / -iendo</strong>For this very moment. English uses “I’m …ing” for plans too (“I’m eating with Ana tomorrow”), but Spanish doesn’t: say mañana como con Ana.',perf:'<strong>Have done: haber + -ado / -ido</strong>'+local('In Spain, use it for anything within “today”, “this week” or “ever”: hoy he dormido mal. Yesterday switches to the finished past: ayer dormí mal.','Good to recognize, but rare in conversation in Argentina. People use the finished past, even for today: hoy dormí mal.'),cond:'<strong>Would: future stem + -ía</strong>For imagining, and for being polite: ¿Podrías ayudarme? = Could you help me? Me gustaría un café = I’d like a coffee.',subj:'<strong>Subjunctive: not a fact, a wish</strong>Spanish marks what you hope, want or doubt. Sé que '+local('vienes','venís')+' = I know you’re coming (fact). Quiero que vengas = I want you to come (wish). Ojalá comes from Arabic and always takes it.',imp:'<strong>Commands</strong>Pronouns stick to the end of a yes command ('+local('dímelo','decímelo')+') and jump in front of a no command (no me lo digas). With friends, a command is normal and not rude. Add por favor or use ¿me das…? to soften it.'};
   function page5(){
-    const no=ES.NOIMP.includes(f5.verb);if(f5.form==='imp'&&no)f5.form='going';const imp=f5.form==='imp';if(imp&&f5.person==='1sg')f5.person='2sg';
+    const no=ES.NOIMP.includes(f5.verb);if(f5.form==='imp'&&no)f5.form='going';const imp=f5.form==='imp';if(imp&&f5.person==='1sg')f5.person='2sg';if(imp&&f5.person==='3pl'&&ES.region==='ar')f5.person='2pl';
     const objs=ES.objects(f5.verb,f5.person);if(!objs.some(o=>o.key===f5.object))f5.object=objs[1]?objs[1].key:'none';
     const qok=!imp&&f5.form!=='subj',q=f5.q&&qok;
     verbTags('f5Verbs',f5.verb,v=>{f5.verb=v;page5()});
     radios('f5Form',FORMS.filter(f=>f!=='imp'||!no).map(f=>[f,TENSES[f].name]),f5.form,v=>{f5.form=v;page5()});
     radios('f5Object',objs.map(o=>[o.key,o.label]),f5.object,v=>{f5.object=v;page5()});
-    const plabel=p=>imp?{'2sg':'tú','3sg':'usted (polite)','1pl':'let’s (nosotros)','2pl':'vosotros','3pl':'ustedes'}[p]:personLabel[p],who=PERSONS.filter(p=>!imp||p!=='1sg');
+    const plabel=p=>imp?{'2sg':PRON['2sg'].subject,'3sg':'usted (polite)','1pl':'let’s (nosotros)','2pl':PRON['2pl'].subject,'3pl':'ustedes'}[p]:personLabel[p],who=PERSONS.filter(p=>!imp||p!=='1sg'&&!(p==='3pl'&&ES.region==='ar'));
     radios('f5Person',who.map(p=>[p,plabel(p)]),f5.person,v=>{f5.person=v;page5()});
     radios('f5Polarity',[['0','Positive'],['1','Negative']],f5.neg?'1':'0',v=>{f5.neg=v==='1';page5()});
     radios('f5Question',[['0','Statement'],['1','Yes / no question']],q?'1':'0',v=>{f5.q=v==='1';page5()});
@@ -963,11 +1021,11 @@ const ES=(()=>{
     $('f5TableTitle').textContent=`All persons: ${f5.verb}, ${TENSES[f5.form].name.toLowerCase()}`;
     $('f5PersonTable').innerHTML=who.map(p=>{const x=mk(p);return row([plabel(p),`<strong>${ES.cap(x.es)}</strong>`,x.ph,x.en])}).join('');
   }
-  $('f5WhenTable').innerHTML=[['Going to','voy a + verb','Voy a dormir. I’m going to sleep.','Plans, and most talk about the future'],['Right now','estoy + -ando / -iendo','Estoy comiendo. I’m eating.','This very moment only'],['Have done','he + -ado / -ido','He comido. I’ve eaten.','Today, this week, ever (Spain)'],['Would','future stem + -ía','Iría contigo. I’d go with you.','Imagining, polite requests'],['Subjunctive','swapped vowel','Quiero que vengas. I want you to come.','Wishes, doubts, feelings, “when” about the future'],['Commands','habla / no hables','Ven aquí. Come here.','Telling, inviting, giving directions']].map(r=>row([`<strong>${r[0]}</strong>`,...r.slice(1)])).join('');
-  $('f5CaseTable').innerHTML=[['ir','a + place','Voy a la playa.','Movement always takes a. a + el fuses: voy al cine.'],['venir','de + place, a + place','Vengo de Madrid.','de = from.'],['ver','a + person','Veo a Ana. / Veo la tele.','The “personal a”: a person as direct object gets an a. Things don’t.'],['querer','a + person','Quiero a mi madre.','With a person it means love. With a thing it means want: quiero un café.'],['hablar','con, de','Hablo con Ana de fútbol.','con = with, de = about.'],['entender','a + person','No entiendo a Pablo.','The personal a again.'],['pedir','nothing!','Pido un café.','“For” is already inside pedir. Never pido por un café.'],['dar, decir','a + person, plus le','Le doy el libro a Ana.','Le and a Ana both appear. It sounds doubled but is normal.'],['tener','que + verb','Tengo que trabajar.','tener que = have to. Also tengo hambre, frío, sueño: Spanish “has” hunger.'],['vivir, trabajar','en + place','Vivo en Barcelona.','en covers both in and at.'],['poder, saber','verb, no link','Puedo nadar. / Sé nadar.','puedo = I’m able to right now. sé = I know how to.']].map(r=>row([`<strong>${r[0]}</strong>`,...r.slice(1)])).join('');
+  $('f5WhenTable').innerHTML=[['Going to','voy a + verb','Voy a dormir. I’m going to sleep.','Plans, and most talk about the future'],['Right now','estoy + -ando / -iendo','Estoy comiendo. I’m eating.','This very moment only'],['Have done','he + -ado / -ido','He comido. I’ve eaten.',local('Today, this week, ever (Spain)','Rare in Argentina: people say comí')],['Would','future stem + -ía',local('Iría contigo.','Iría con vos.')+' I’d go with you.','Imagining, polite requests'],['Subjunctive','swapped vowel','Quiero que vengas. I want you to come.','Wishes, doubts, feelings, “when” about the future'],['Commands',local('habla','hablá')+' / no hables',local('Ven aquí.','Vení acá.')+' Come here.','Telling, inviting, giving directions']].map(r=>row([`<strong>${r[0]}</strong>`,...r.slice(1)])).join('');
+  $('f5CaseTable').innerHTML=[['ir','a + place','Voy a la playa.','Movement always takes a. a + el fuses: voy al cine.'],['venir','de + place, a + place',local('Vengo de Madrid.','Vengo de Rosario.'),'de = from.'],['ver','a + person','Veo a Ana. / Veo la tele.','The “personal a”: a person as direct object gets an a. Things don’t.'],['querer','a + person','Quiero a mi madre.','With a person it means love. With a thing it means want: quiero un café.'],['hablar','con, de','Hablo con Ana de fútbol.','con = with, de = about.'],['entender','a + person','No entiendo a Pablo.','The personal a again.'],['pedir','nothing!','Pido un café.','“For” is already inside pedir. Never pido por un café.'],['dar, decir','a + person, plus le','Le doy el libro a Ana.','Le and a Ana both appear. It sounds doubled but is normal.'],['tener','que + verb','Tengo que trabajar.','tener que = have to. Also tengo hambre, frío, sueño: Spanish “has” hunger.'],['vivir, trabajar','en + place',local('Vivo en Barcelona.','Vivo en Buenos Aires.'),'en covers both in and at.'],['poder, saber','verb, no link','Puedo nadar. / Sé nadar.','puedo = I’m able to right now. sé = I know how to.']].map(r=>row([`<strong>${r[0]}</strong>`,...r.slice(1)])).join('');
 
   page1();page5();
-})();
+};build();addEventListener('es-region',build)})();
 
   // ---------- Navigation, theme, guide and shortcuts ----------
   {
@@ -1023,31 +1081,43 @@ const ES=(()=>{
     const SHIPS=3,SHIELDS=3,FRESH=6,ROUND=24; // ships at once, lives, new verbs per round, prompts per round
     const SECONDS=[45,34,26,20,15,12.5,10,8,6]; // how long a ship takes to land, slowest to fastest
     const {verbs,V,fold,PERSONS}=ES;
+    // Spain or Argentina: the same levels and rules, with each country's own words and its own stars. ES.region says which one is on.
+    const SPAIN=SETS.map(x=>({...x,verbs:[...x.verbs]})),SWAP={beber:'tomar',tomar:'agarrar',conducir:'manejar'}; // like for like, as in the engine
+    const local=(spain,argentina)=>ES.region==='ar'?argentina:spain;
 
     // ---------- What can be asked: the basic verb, or a tense in one person ----------
     const TENSES={base:['Basic verb','to see'],pres:['Present','I see'],pret:['Past','I saw'],impf:['Used to','I used to see'],fut:['Future','I will see']};
     const PERSONS6={'1sg':['I','yo'],'2sg':['you','tú'],'3sg':['he/she','él / ella'],'1pl':['we','nosotros'],'2pl':['you all','vosotros'],'3pl':['they','ellos / ellas']};
     // The pronoun is optional. usted and ustedes borrow the he/she and they forms, so they are right for “you” too.
     const SAY={'1sg':['yo'],'2sg':['tú'],'3sg':['él','ella'],'1pl':['nosotros','nosotras'],'2pl':['vosotros','vosotras'],'3pl':['ellos','ellas']};
-    const ORDER=SETS.flatMap(s=>s.verbs),ITEMS={};
-    verbs.forEach(v=>{
-      const hint=v.es==='hacer'?'':v.hint||'';
-      ITEMS[v.es+'|base']={es:v.es,tense:'base',word:v.es,root:ES.stem(v.es),main:'to '+v.en,tag:hint,accept:[v.es],why:[]};
-      for(const tense of ['pres','pret','impf','fut'])for(const person of PERSONS){
-        const {word,parts,why}=ES.conjugate(v.es,tense,person),root=parts.length>1?parts[0].es:'';
-        const main=ES.english(v.es,tense,person).replace('He / she','he/she').replace(/^(You|We|They)/,x=>x.toLowerCase());
-        const when=tense==='pret'&&v.forms[0]===v.forms[3]?'in the past':''; // I read, I put: English looks the same
-        ITEMS[`${v.es}|${tense}|${person}`]={es:v.es,tense,person,word,root,main,tag:[{'2sg':'tú','2pl':'vosotros'}[person],v.hint,when].filter(Boolean).join(', '),accept:[word,...SAY[person].map(p=>p+' '+word)],why};
-      }
-      for(const t of ['pres','pret','impf','fut']){const word=p=>ITEMS[`${v.es}|${t}|${p}`].word;ITEMS[`${v.es}|${t}|2sg`].accept.push('usted '+word('3sg'));ITEMS[`${v.es}|${t}|2pl`].accept.push('ustedes '+word('3pl'))}
-    });
-    const known={},exact={}; Object.values(ITEMS).forEach(it=>it.accept.forEach(a=>{known[fold(a)]??=it;(exact[a]??=[]).push(it)}));
+    const ORDER=[],ITEMS={},known={},exact={};
+    function words(){
+      for(const o of [ITEMS,known,exact])for(const k in o)delete o[k];
+      SPAIN.forEach((x,i)=>SETS[i].verbs=local(x.verbs,x.verbs.map(v=>SWAP[v]||v)));SETS.at(-1).name=local('Rule-breakers','Last but not least');
+      ORDER.splice(0,ORDER.length,...SETS.flatMap(x=>x.verbs));
+      for(const p of ['2sg','2pl']){PERSONS6[p][1]=ES.PRON[p].subject;SAY[p]=local({'2sg':['tú'],'2pl':['vosotros','vosotras']},{'2sg':['vos'],'2pl':['ustedes']})[p]}
+      verbs.forEach(v=>{
+        const hint=v.es==='hacer'?'':v.hint||'';
+        ITEMS[v.es+'|base']={es:v.es,tense:'base',word:v.es,root:ES.stem(v.es),main:'to '+v.en,tag:hint,accept:[v.es],why:[]};
+        for(const tense of ['pres','pret','impf','fut'])for(const person of PERSONS){
+          const {word,parts,why}=ES.conjugate(v.es,tense,person),root=parts.length>1?parts[0].es:'';
+          const main=ES.english(v.es,tense,person).replace('He / she','he/she').replace(/^(You|We|They)/,x=>x.toLowerCase());
+          const when=tense==='pret'&&v.forms[0]===v.forms[3]?'in the past':''; // I read, I put: English looks the same
+          ITEMS[`${v.es}|${tense}|${person}`]={es:v.es,tense,person,word,root,main,tag:[person[0]==='2'?ES.PRON[person].subject:'',v.hint,when].filter(Boolean).join(', '),accept:[word,...SAY[person].map(p=>p+' '+word)],why};
+        }
+        for(const t of ['pres','pret','impf','fut']){const word=p=>ITEMS[`${v.es}|${t}|${p}`].word;ITEMS[`${v.es}|${t}|2sg`].accept.push('usted '+word('3sg'));ITEMS[`${v.es}|${t}|2pl`].accept.push('ustedes '+word('3pl'))}
+      });
+      Object.values(ITEMS).forEach(it=>it.accept.forEach(a=>{known[fold(a)]??=it;(exact[a]??=[]).push(it)}));
+      Object.values(ITEMS).forEach(it=>{it.sound=ES.sound(it.word);it.heard=it.accept.map(a=>[ES.heard(a,true),ES.heard(a,false)])});
+      // What someone who learned Spain's Spanish might type for “you” in Argentina: tienes, for tenés.
+      if(ES.region==='ar'){ES.setRegion('es');const tu=ORDER.map(es=>[es,V[es]&&es!=='tomar'?ES.conjugate(es,'pres','2sg').word:'']);ES.setRegion('ar');tu.forEach(([es,w])=>{const it=ITEMS[es+'|pres|2sg'];if(w&&w!==it.word)it.tu=w})}
+    }
+    words();
     const item=(es,form)=>ITEMS[es+'|'+form];
     const split=it=>`<em>${it.root}</em>${it.word.slice(it.root.length)}`;
     const meaning=it=>it.main+(it.tag?` (${it.tag})`:'');
 
     // ---------- Sound spelling: a-THER for hacer, a-BLO for habló (capitals show the stress) ----------
-    Object.values(ITEMS).forEach(it=>{it.sound=ES.sound(it.word);it.heard=it.accept.map(a=>[ES.heard(a,true),ES.heard(a,false)])});
     // With exact spelling on, an accent still has to be there: habló and hablo sound different.
     const bySound=(it,t)=>{const x=tidy(t).toLowerCase();return it.heard.some(h=>h[save.exact?0:1].test(x))};
     const say2=it=>`<b>${it.word}</b> · ${it.sound}`;
@@ -1067,28 +1137,34 @@ const ES=(()=>{
 
     const CONJ=['pres','pret','impf','fut'],WHO=Object.keys(PERSONS6),STARS_=['bronze','silver','gold'],AWARDS=[...STARS_,'legendary'];
     // won: awards per verb. got: how often each form was recalled, per verb. pick: the chosen verbs. two, three: choices on levels 2 and 3.
-    let save={v:6,rev:0,won:{},got:{},met:[],pick:[...SETS[0].verbs],two:{t:'pres',p:[...WHO]},three:{t:[...CONJ],p:[...WHO]},speed:[4,4,4],level:0,best:{},miss:{},tdone:[],sound:true,exact:true,phonetic:false,show:'first',tips:false};
+    // Everything earned in Argentine Spanish is under `ar`, in the same shape. The top level is Spain's. my() is the one in use.
+    const FRESH_AR=()=>({won:{},got:{},met:[],best:{},tdone:[],miss:{},pick:[...SPAIN[0].verbs]}),my=()=>ES.region==='ar'?save.ar:save;
+    let save={v:6,rev:0,region:'es',ar:FRESH_AR(),won:{},got:{},met:[],pick:[...SPAIN[0].verbs],two:{t:'pres',p:[...WHO]},three:{t:[...CONJ],p:[...WHO]},speed:[4,4,4],level:0,best:{},miss:{},tdone:[],sound:true,exact:true,phonetic:false,show:'first',tips:false};
     // Progress has to outlive updates, reloads and other open windows, so it is kept in several places in the visitor's own browser and always merged, never replaced:
     //   localStorage 'es-game' and 'es-game-safe', and IndexedDB 'es-game'.
     // 'es-game-safe' exists because a window still running an older version overwrites 'es-game' without looking at it.
     // Stars, counts and records only grow. A setting (verbs, tenses, speed...) comes from whichever copy changed it last.
-    const SETTINGS=['pick','two','three','speed','level','miss','sound','exact','phonetic','show','tips']; // show: the answer on the ship the 'first' time, 'always' or 'never'
-    const stamp=o=>o.at||o.rev||0,settings=o=>Object.fromEntries(SETTINGS.map(k=>[k,JSON.stringify(o[k])]));
+    const SETTINGS=['pick','two','three','speed','level','miss','sound','exact','phonetic','show','tips','region','ar.pick','ar.miss']; // show: the answer on the ship the 'first' time, 'always' or 'never'
+    const at=(o,k)=>k.split('.').reduce((x,q)=>x?.[q],o),put=(o,k,v)=>k.startsWith('ar.')?o.ar[k.slice(3)]=v:o[k]=v;
+    const stamp=o=>o.at||o.rev||0,settings=o=>Object.fromEntries(SETTINGS.map(k=>[k,JSON.stringify(at(o,k))]));
     const noted=o=>({at:stamp(o),was:settings(o)}); // what this window last knew to be stored
     // Comparing ignores the order of lists, or two open copies would keep correcting each other.
     const canon=x=>Array.isArray(x)?`[${x.map(canon).sort()}]`:x&&typeof x==='object'?`{${Object.keys(x).sort().map(k=>k+':'+canon(x[k]))}}`:JSON.stringify(x);
     const same=(a,b)=>canon({...a,at:0,rev:0})===canon({...b,at:0,rev:0});
     const read=t=>{try{const o=typeof t==='string'?JSON.parse(t):t;if(!o||typeof o!=='object')return null;return o.v>=6?o:upgrade(o)}catch(e){return null}};
-    const local=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+    const stored=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
     let base={at:0,was:settings(save)};
     // Merges another copy into this one. Settings changed here since `from` stay; the rest follow the other copy if it is newer.
     function absorb(o,from=base){
-      if(!o)return false;const before=save,n={...save,won:{...save.won},got:{...save.got},best:{...save.best}};
-      for(const es in o.won||{})n.won[es]=AWARDS.filter(k=>o.won[es].includes(k)||n.won[es]?.includes(k));
-      for(const es in o.got||{}){const g=n.got[es]={...n.got[es]};for(const f in o.got[es])g[f]=Math.max(g[f]||0,o.got[es][f])}
-      for(const k in o.best||{})n.best[k]=Math.max(n.best[k]||0,o.best[k]);
-      n.met=[...new Set([...n.met,...(o.met||[])])];n.tdone=[...new Set([...n.tdone,...(o.tdone||[])])];
-      if(stamp(o)>from.at)for(const k of SETTINGS)if(o[k]!==undefined&&(!from.at||JSON.stringify(save[k])===from.was[k]))n[k]=structuredClone(o[k]);
+      if(!o)return false;const before=save,n={...save};
+      const earned=(n,o)=>{ // what was earned only ever grows
+        n.won={...n.won};n.got={...n.got};n.best={...n.best};
+        for(const es in o.won||{})n.won[es]=AWARDS.filter(k=>o.won[es].includes(k)||n.won[es]?.includes(k));
+        for(const es in o.got||{}){const g=n.got[es]={...n.got[es]};for(const f in o.got[es])g[f]=Math.max(g[f]||0,o.got[es][f])}
+        for(const k in o.best||{})n.best[k]=Math.max(n.best[k]||0,o.best[k]);
+        n.met=[...new Set([...n.met,...(o.met||[])])];n.tdone=[...new Set([...n.tdone,...(o.tdone||[])])];return n};
+      earned(n,o);n.ar=earned({...n.ar},o.ar||{});
+      if(stamp(o)>from.at)for(const k of SETTINGS)if(at(o,k)!==undefined&&(!from.at||JSON.stringify(at(save,k))===from.was[k]))put(n,k,structuredClone(at(o,k)));
       n.rev=Math.max(save.rev,o.rev||0);n.at=Math.max(save.at||0,o.at||0);save=n;return !same(before,n);
     }
     let vault=null,ready=false,waiting=false;
@@ -1098,13 +1174,13 @@ const ES=(()=>{
       base=noted(save);
     }
     // Called after every change. Another window may have saved since, so its progress is merged in before writing.
-    const keep=()=>{if(!ready){waiting=true;return}for(const k of ['es-game-safe','es-game'])absorb(read(local(k)));save.rev++;save.at=Date.now();store()};
+    const keep=()=>{if(!ready){waiting=true;return}for(const k of ['es-game-safe','es-game'])absorb(read(stored(k)));save.rev++;save.at=Date.now();store()};
     const pull=o=>{if(absorb(o)){base=noted(save);redraw();return true}return false};
 
     // On opening: progress from version 1 of the app first, then every copy on this computer.
-    try{const old=local('es-game');if(old&&!(JSON.parse(old).v>=6)&&!local('es-game-before'))localStorage.setItem('es-game-before',old)}catch(e){}
-    const first=read(local('es-game'));if(first&&!stamp(first))for(const k of SETTINGS)if(first[k]!==undefined)save[k]=first[k]; // old saves carry no date
-    const here=['es-game-safe','es-game','es-game-before'].map(local).map(t=>read(t||'null')).filter(Boolean);
+    try{const old=stored('es-game');if(old&&!(JSON.parse(old).v>=6)&&!stored('es-game-before'))localStorage.setItem('es-game-before',old)}catch(e){}
+    const first=read(stored('es-game'));if(first&&!stamp(first))for(const k of SETTINGS)if(at(first,k)!==undefined)put(save,k,at(first,k)); // old saves carry no date
+    const here=['es-game-safe','es-game','es-game-before'].map(stored).map(t=>read(t||'null')).filter(Boolean);
     here.sort((a,b)=>stamp(b)-stamp(a)).forEach(o=>{absorb(o);if(stamp(save)>base.at)base=noted(save)});
     // A browser can hand a page opened from a file an old copy of localStorage, or none, so nothing is written until IndexedDB has answered too.
     function opened(list){
@@ -1122,7 +1198,7 @@ const ES=(()=>{
       done.forEach(n=>{const c=o.opts?.[n];if(n<5&&!stars[n]&&(!c||c.t?.includes('base')))stars[n]=['bronze']});
       for(let n=0;n<5;n++){
         const k=[...(stars[n]||[])];
-        if(k.length||done.includes(n)||o.best?.[n])SETS[n].verbs.forEach(es=>{pick.push(es);if(k.length||done.includes(n))met.push(es);if(!k.length)return;won[es]=k;const g=got[es]={};if(k.includes('bronze'))g.base=3;
+        if(k.length||done.includes(n)||o.best?.[n])SPAIN[n].verbs.forEach(es=>{pick.push(es);if(k.length||done.includes(n))met.push(es);if(!k.length)return;won[es]=k;const g=got[es]={};if(k.includes('bronze'))g.base=3;
           for(const t of CONJ)if(k.includes('legendary')||(t==='pres'&&k.includes('silver')))WHO.forEach(p=>g[t+'|'+p]=1)});
       }
       for(const n in o.best){const t=(o.opts?.[n]?.t||['base']).filter(x=>x!=='base'),id=(t.length>1?'t':t.length?'p':'v')+(n==='5'?'e':'');best[id]=Math.max(best[id]||0,o.best[n])}
@@ -1132,7 +1208,13 @@ const ES=(()=>{
 
     const cv=$('gmCanvas'),cx=cv.getContext('2d'),input=$('gmInput'),over=$('gmOver');
     let screen=()=>menu(); // the menu screen now showing, drawn again when progress arrives from another copy
-    function redraw(){badge();if(mode!=='menu')return;const y=over.scrollTop;screen();over.scrollTop=y}
+    // The switch in the banner. Everything on the page follows: the words, the stars, Language Tips and the city.
+    function region(){
+      if(ES.region!==save.region){ES.setRegion(save.region);words();back=null;W=0;dispatchEvent(new Event('es-region'))}
+      document.documentElement.dataset.region=ES.region;document.querySelectorAll('[data-region-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.regionSet===ES.region));
+    }
+    document.querySelectorAll('[data-region-set]').forEach(b=>b.onclick=()=>{if(b.dataset.regionSet===save.region)return;save.region=b.dataset.regionSet;keep();menu();fit()});
+    function redraw(){if(mode==='menu')region();badge();if(mode!=='menu')return;const y=over.scrollTop;screen();over.scrollTop=y}
     let W=0,H=0,back=null,mode='menu',G=null,fx=[],last=0,raf=0;
 
     // ---------- Sound ----------
@@ -1281,6 +1363,7 @@ const ES=(()=>{
     function paintBack(){
       const r=Math.min(2,devicePixelRatio||1);cv.width=Math.round(W*r);cv.height=Math.round(H*r);cx.setTransform(r,0,0,r,0,0);
       back=document.createElement('canvas');back.width=cv.width;back.height=cv.height;const c=back.getContext('2d');c.scale(r,r);
+      if(ES.region==='ar')return paintArgentina(c);
       const S=sc(),y0=shoreY(),vw=W/S,wide=vw>620;
       c.fillStyle=lin(c,0,0,0,y0,'#0f5ea8','#2b93cc','#7fcbd9','#f7e3b4','#ffc58a');c.fillRect(0,0,W,y0+2);
       sun(c,W*(wide?.6:.8),H*(front&&W>1000?.2:.25),Math.min(40,W*.06,H*.075));
@@ -1316,6 +1399,7 @@ const ES=(()=>{
       c.fillStyle='#ffffff88';c.beginPath();c.ellipse(-32,5,16,1.5,0,0,7);c.fill();c.restore();
     }
     function living(t){ // the parts of the scene that move
+      if(ES.region==='ar')return livingArgentina(t);
       const y0=shoreY(),wb=H-bandH(),S=sc(),T=calm.matches?0:t,c=cx;
       c.save();c.beginPath();c.rect(0,y0,W,wb-y0-4);c.clip();
       for(let i=0;i<46;i++){const k=R[i+250],y=y0+4+k*(wb-y0-12),w=(8+R[i]*26)*(.4+k);c.globalAlpha=.2+.3*Math.abs(Math.sin(T/900+i*1.7));c.fillStyle=i%3?'#ffffff':'#ffe6a6';c.fillRect(((R[i+300]*W+T/240*(i%2?1:-1))%W+W)%W,y,w,1.3)}c.restore();c.globalAlpha=1;
@@ -1346,7 +1430,7 @@ const ES=(()=>{
       dot(c,0,d-29,3,CORAL);
       // saucer: a rim of broken tile
       c.save();c.beginPath();c.ellipse(0,d,q,11,0,0,7);c.fillStyle='#fffaf0';c.fill();c.clip();
-      const n=Math.round(q/5.2);for(let r=0;r<2;r++)for(let i=-n;i<=n;i++){const a=i*q/n+(r?q/n/2:0),k=Math.abs(i*7+r*5+(s.lane||0)*3)%10;poly(c,[[a-q/n*.46,d-11+r*11.4],[a+q/n*.4,d-11.5+r*11.4],[a+q/n*.46,d-.8+r*11.4],[a-q/n*.4,d-.4+r*11.4]],TILES[k])}
+      const n=Math.round(q/5.2);for(let r=0;r<2;r++)for(let i=-n;i<=n;i++){const a=i*q/n+(r?q/n/2:0),k=Math.abs(i*7+r*5+(s.lane||0)*3)%10;poly(c,[[a-q/n*.46,d-11+r*11.4],[a+q/n*.4,d-11.5+r*11.4],[a+q/n*.46,d-.8+r*11.4],[a-q/n*.4,d-.4+r*11.4]],ES.region==='ar'?r?['#74b8e6','#fff'][Math.abs(i)%2]:['#f6c23c','#1f6fb8','#e2455a'][Math.abs(i)%3]:TILES[k])}
       c.fillStyle=lin(c,0,d-11,0,d+11,'#ffffff55','#ffffff00','#10284a77');c.fillRect(-q,d-11,2*q,22);c.restore();
       c.beginPath();c.ellipse(0,d,q,11,0,0,7);c.lineWidth=2.2;c.strokeStyle=INK;c.stroke();
       // label: a glazed tile
@@ -1380,6 +1464,7 @@ const ES=(()=>{
       return {neck,body};
     }
     function drawGun(t){
+      if(ES.region==='ar')return drawTen(t);
       drac??=dracParts();
       const c=cx,s=gunScale(),b=fx.find(f=>f.kind==='beam'),kick=b?7*(1-(t-b.t0)/b.life):0,put=l=>c.drawImage(l.e,-l.ox,-l.oy,l.w,l.h);
       c.save();c.translate(W/2,groundY()+10);c.scale(s,s);
@@ -1394,7 +1479,8 @@ const ES=(()=>{
       else if(front&&W>1000)DEMO.forEach(([k,x,y],i)=>drawShip({it:ITEMS[k],lane:i*2,p:0,at:[x+Math.sin(t/2600+i*2)*.008,y+Math.sin(t/1900+i)*.01]},t));
       fx=fx.filter(f=>t-f.t0<f.life).sort((a,b)=>(a.kind==='word')-(b.kind==='word')); // words on top
       fx.forEach(f=>{const k=Math.max(0,(t-f.t0)/f.life);c.save();
-        if(f.kind==='beam'){const [mx,my]=muzzle();c.globalAlpha=1-k;c.lineCap='round';c.beginPath();c.moveTo(mx,my);c.lineTo(f.x,f.y);c.strokeStyle='#f3c66788';c.lineWidth=15*(1-k)+2;c.stroke();c.strokeStyle='#ff8a5c';c.lineWidth=7*(1-k)+2;c.stroke();c.strokeStyle='#fffbe8';c.lineWidth=2.5;c.stroke();star8(c,mx,my,20*(1-k)+5,'#ffe9a8')}
+        if(f.kind==='beam'&&ES.region==='ar')kicked(f,k);
+        else if(f.kind==='beam'){const [mx,my]=muzzle();c.globalAlpha=1-k;c.lineCap='round';c.beginPath();c.moveTo(mx,my);c.lineTo(f.x,f.y);c.strokeStyle='#f3c66788';c.lineWidth=15*(1-k)+2;c.stroke();c.strokeStyle='#ff8a5c';c.lineWidth=7*(1-k)+2;c.stroke();c.strokeStyle='#fffbe8';c.lineWidth=2.5;c.stroke();star8(c,mx,my,20*(1-k)+5,'#ffe9a8')}
         if(f.kind==='bits'){c.globalAlpha=1-k*k;const R0=60*k;c.save();c.globalAlpha=.7*(1-k);c.strokeStyle=GOLD;c.lineWidth=2.5;c.beginPath();for(let i=0;i<=16;i++){const a=i*Math.PI/8,q=i%2?R0*.72:R0;c.lineTo(f.x+Math.sin(a)*q,f.y-Math.cos(a)*q)}c.stroke();c.restore();
           f.bits.forEach(b=>{const x=f.x+b.x*k,y=f.y+b.y*k+60*k*k;if(b.star)flor(c,x,y,b.r*1.5,b.c);else{c.save();c.translate(x,y);c.rotate(b.a+k*5);c.fillStyle=b.c;c.beginPath();c.moveTo(-b.r*.9,-b.r);c.lineTo(b.r*1.1,-b.r*.5);c.lineTo(b.r*.2,b.r*1.1);c.closePath();c.fill();c.restore()}})}
         if(f.kind==='word'){c.globalAlpha=Math.min(1,2.4*(1-k));const st=f.it.root,en=f.it.word.slice(f.it.root.length),px=W<520?32:42;c.font=`700 ${px}px Fraunces,Georgia,serif`;c.textBaseline='middle';c.textAlign='left';c.lineJoin='round';c.lineWidth=7;c.strokeStyle='#10284ad9';
@@ -1402,31 +1488,210 @@ const ES=(()=>{
           if(f.it.sound){c.font=`700 ${Math.round(px*.48)}px Manrope,system-ui,sans-serif`;c.textAlign='center';c.lineWidth=5;c.strokeText(f.it.sound,x0+(a+b)/2,y+px*.86);c.fillStyle='#ffe9a8';c.fillText(f.it.sound,x0+(a+b)/2,y+px*.86)}}
         if(f.kind==='flash'){c.globalAlpha=.45*(1-k);c.fillStyle='#e8502f';c.fillRect(0,0,W,H)}
         c.restore()});
-      if(!front||W<=1000)drawGun(t);
+      if(!front||(W<=1000&&ES.region!=='ar'))drawGun(t); // the menu's cards would cover him
+    }
+    // ---------- Art for Argentina: Buenos Aires in jacaranda season, with fileteado, the city's painted scrollwork ----------
+    const CELESTE='#74b8e6',CREAM='#fff8e6',LILAC='#a98be0',FILE='#0d2c4f';
+    // A fileteado scroll: a tapering curl with a highlight and a couple of leaves. m mirrors it.
+    function curl(c,x,y,s,m,f,hi){
+      c.save();c.translate(x,y);c.scale(m*s,s);c.lineCap='round';
+      const line=(w,col)=>{c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(0,0);c.bezierCurveTo(12,-15,34,-13,36,1);c.bezierCurveTo(37,11,23,13,22,4);c.bezierCurveTo(21.500,-1,28,-2,29,2);c.stroke()};
+      line(6.4,FILE);line(4.4,f);c.translate(-.4,-1);line(1.1,hi);
+      [[9,-7,-.9],[20,-12,-.3]].forEach(([a,b,r])=>{c.save();c.translate(a,b);c.rotate(r);c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(5,-8,13,-7);c.quadraticCurveTo(9,1,0,0);c.fillStyle=f;c.fill();c.strokeStyle=FILE;c.lineWidth=.9;c.stroke();c.restore()});c.restore();
+    }
+    function rose(c,x,y,r,a='#e2455a',b='#ffb3bd'){ // the filete flower
+      for(let i=0;i<6;i++){const t=i*Math.PI/3;dot(c,x+Math.cos(t)*r*.55,y+Math.sin(t)*r*.55,r*.52,FILE)}
+      for(let i=0;i<6;i++){const t=i*Math.PI/3;dot(c,x+Math.cos(t)*r*.55,y+Math.sin(t)*r*.55,r*.44,i%2?a:b)}
+      dot(c,x,y,r*.44,a);c.strokeStyle=b;c.lineWidth=r*.12;c.beginPath();c.arc(x,y,r*.24,.4,4.6);c.stroke();
+    }
+    function sunOfMay(c,x,y,r){ // the sun of the flag: straight and wavy rays, and a calm face
+      const g=c.createRadialGradient(x,y,r*.5,x,y,r*3.6);g.addColorStop(0,'#fff4c2dd');g.addColorStop(1,'#ffeeb000');c.fillStyle=g;c.fillRect(x-r*5,y-r*5,r*10,r*10);
+      for(let i=0;i<32;i++){const a=i*Math.PI/16,n=r*1.03,l=r*(i%2?1.62:1.78);c.save();c.translate(x,y);c.rotate(a);
+        if(i%2){c.strokeStyle='#e79a1c';c.lineWidth=r*.085;c.lineCap='round';c.beginPath();c.moveTo(0,-n);c.bezierCurveTo(r*.13,-n-(l-n)*.33,-r*.13,-n-(l-n)*.66,0,-l);c.stroke()}
+        else poly(c,[[-r*.085,-n],[0,-l],[r*.085,-n]],'#f6b40e');c.restore()}
+      const d=c.createRadialGradient(x-r*.3,y-r*.35,r*.1,x,y,r);d.addColorStop(0,'#ffe58a');d.addColorStop(1,'#f3ab17');dot(c,x,y,r,d);c.strokeStyle='#b8720c';c.lineWidth=Math.max(1,r*.045);c.beginPath();c.arc(x,y,r,0,7);c.stroke();
+      c.lineCap='round';c.lineWidth=Math.max(1,r*.055);[-1,1].forEach(m=>{c.beginPath();c.moveTo(x+m*r*.52,y-r*.27);c.quadraticCurveTo(x+m*r*.3,y-r*.44,x+m*r*.09,y-r*.24);c.stroke();dot(c,x+m*r*.3,y-r*.1,r*.075,'#7a4a08')});
+      c.beginPath();c.moveTo(x+r*.05,y-r*.2);c.lineTo(x+r*.08,y+r*.16);c.lineTo(x-r*.05,y+r*.18);c.stroke();c.beginPath();c.arc(x,y+r*.26,r*.27,.35,Math.PI-.35);c.stroke();
+    }
+    function plainCloud(c,x,y,s,al){
+      c.save();c.translate(x,y);c.scale(s,s);c.globalAlpha=al;c.fillStyle='#fff';c.beginPath();c.moveTo(-92,8);c.arc(-44,-4,17,Math.PI,0);c.arc(-8,-10,25,Math.PI*1.05,-.1);c.arc(32,-5,19,Math.PI,0);c.quadraticCurveTo(78,2,100,8);c.closePath();c.fill();
+      c.fillStyle='#9cc8ea66';c.beginPath();c.moveTo(-80,8);c.quadraticCurveTo(0,-6,90,8);c.closePath();c.fill();c.restore();
+    }
+    function obelisco(c,x,y){
+      const h=214,w=17;poly(c,[[x-w-9,y],[x-w-9,y-8],[x+w+9,y-8],[x+w+9,y]],'#e8e0cf');poly(c,[[x-w-4,y-8],[x-w-4,y-14],[x+w+4,y-14],[x+w+4,y-8]],'#f6f0e2');
+      poly(c,[[x-w,y-14],[x-w*.62,y-h],[x+w*.62,y-h],[x+w,y-14]],lin(c,x-w,0,x+w,0,'#ffffff','#f5efe2','#c9c0b4'));
+      poly(c,[[x-w*.62,y-h],[x,y-h-24],[x+w*.62,y-h]],lin(c,x-w*.62,0,x+w*.62,0,'#ffffff','#ece4d4','#b9b0a6'));
+      poly(c,[[x+w*.2,y-14],[x+w*.13,y-h],[x+w*.62,y-h],[x+w,y-14]],'#8d86921f');
+      c.fillStyle='#4a5872';c.fillRect(x-1.6,y-h+5,3.2,6);c.fillRect(x-3,y-27,6,13);c.strokeStyle='#8a847c33';c.lineWidth=.8;for(let i=1;i<9;i++){const q=i/9,a=w*(1-.38*q);c.beginPath();c.moveTo(x-a,y-14-(h-14)*q);c.lineTo(x+a,y-14-(h-14)*q);c.stroke()}
+    }
+    function rosada(c,x,y){ // Casa Rosada
+      const P=['#f6b7ad','#ea9c94','#c97b7c'],w=176,h=56;
+      wall(c,x-w/2,y,w,h,P);[-1,1].forEach(m=>{wall(c,x+m*66-24,y,48,h+12,P);c.fillStyle='#fbe3da';c.fillRect(x+m*66-26,y-h-14,52,4);poly(c,[[x+m*66-24,y-h-14],[x+m*66-17,y-h-25],[x+m*66+17,y-h-25],[x+m*66+24,y-h-14]],'#6f7f97')});
+      wall(c,x-19,y,38,h+17,P);arch(c,x,y,24,58,'#8f4f5a');arch(c,x,y,16,48,'#5c3444');c.fillStyle='#fbe3da';c.fillRect(x-21,y-h-19,42,4);poly(c,[[x-18,y-h-19],[x,y-h-29],[x+18,y-h-19]],'#fbe3da');
+      c.fillStyle='#fbe3da';c.fillRect(x-w/2-1,y-h-2,w+2,3);c.fillRect(x-w/2,y-30,w,2);
+      for(let i=0;i<14;i++){const a=x-80+i*12.3;if(Math.abs(a-x)<20)continue;for(const b of [-10,-37]){arch(c,a,y+b+4,6.6,17,'#fff3ea');arch(c,a,y+b+4,4.6,14,i%3?'#5d5a78':'#7d6c86')}}
+      c.fillStyle='#e8e0d2';c.fillRect(x-.8,y-h-58,1.6,30);c.fillStyle=CELESTE;c.fillRect(x+.8,y-h-58,20,12);c.fillStyle='#fff';c.fillRect(x+.8,y-h-54,20,4);dot(c,x+10.8,y-h-52,1.6,'#f6b40e');
+      for(let i=0;i<6;i++){c.fillStyle='#4d8f58';c.beginPath();c.ellipse(x-72+i*29,y-1,11,4.5,0,0,7);c.fill()}
+    }
+    function barolo(c,x,y){ // Palacio Barolo, with its lighthouse
+      const T=['#e9dcc3','#cdb795','#9a8167'];wall(c,x-29,y,58,104,T);wall(c,x-20,y-104,40,12,T);wall(c,x-13,y-116,26,30,T);wall(c,x-9,y-146,18,12,T);
+      c.beginPath();c.moveTo(x-10,y-158);c.quadraticCurveTo(x-9,y-172,x,y-175);c.quadraticCurveTo(x+9,y-172,x+10,y-158);c.closePath();c.fillStyle='#c9b48f';c.fill();c.fillStyle='#fff1a8';c.fillRect(x-4,y-184,8,9);c.fillStyle='#8a745c';c.fillRect(x-5.500,y-186,11,2.4);c.fillRect(x-.8,y-195,1.6,9);
+      [-24,24].forEach(o=>{arch(c,x+o,y-104,10,16,'#d9c6a3')});
+      for(let r=0;r<8;r++)for(let i=0;i<5;i++){const a=x-23+i*11.5,b=y-97+r*11.5;arch(c,a,b+8,6,8.5,r%3===1?'#5d6f8a':'#4b5872');if(r%2){c.fillStyle='#f6ecd8';c.fillRect(a-4,b+7.6,8,1.6)}}
+      for(let r=0;r<2;r++)for(let i=0;i<3;i++)arch(c,x-7+i*7,y-120-r*12,4,8,'#4b5872');
+      arch(c,x,y,16,18,'#4d3c3c');
+    }
+    function caminito(c,x,y){ // the painted sheet-metal houses of La Boca
+      const C=[['#f2b21d','#1f7fc2','#d8392f'],['#1f7fc2','#f2b21d','#3f9f59'],['#d8392f','#ffd65a','#1f7fc2'],['#3fa56a','#f06a3a','#f2b21d'],['#ef7a2f','#2a5fae','#3f9f59'],['#8a5cc0','#f2b21d','#d8392f']],W0=[27,24,30,23,28,24],H0=[52,64,48,68,54,60];let a=x-78;
+      C.forEach(([f,win,door],i)=>{const w=W0[i],h=H0[i];c.fillStyle=f;c.fillRect(a,y-h,w,h);c.fillStyle='#ffffff2e';for(let q=2;q<w;q+=3.4)c.fillRect(a+q,y-h,1,h);c.fillStyle='#10284a26';c.fillRect(a+w-5,y-h,5,h);
+        poly(c,i%2?[[a-2,y-h],[a+w/2,y-h-11],[a+w+2,y-h]]:[[a-2,y-h],[a-2,y-h-4],[a+w+2,y-h-4],[a+w+2,y-h]],i%2?'#b8503c':'#fff3dc');
+        for(let r=0;r<Math.floor((h-18)/16);r++)for(let k=0;k<2;k++){const p=a+4+k*(w/2-1),b=y-h+7+r*16;c.fillStyle='#fff3dc';c.fillRect(p-.8,b-.8,8.6,11);c.fillStyle=(r+k)%2?win:'#33507a';c.fillRect(p,b,3.3,9.4);c.fillRect(p+3.8,b,3.3,9.4)}
+        c.fillStyle=door;c.fillRect(a+w/2-4,y-14,8,14);if(i%3===0){c.strokeStyle='#3a3047';c.lineWidth=1.3;c.strokeRect(a+2,y-23,w-4,6);for(let q=5;q<w-3;q+=4){c.beginPath();c.moveTo(a+q,y-23);c.lineTo(a+q,y-17);c.stroke()}}
+        a+=w});
+      c.strokeStyle='#3a3047aa';c.lineWidth=.8;c.beginPath();c.moveTo(x-76,y-46);c.quadraticCurveTo(x-20,y-30,x+76,y-48);c.stroke();for(let i=0;i<12;i++){const q=i/11,px=x-76+152*q,py=y-46-2*q+4*q*(1-q)*14;poly(c,[[px-3,py],[px+3,py],[px,py+6]],i%2?'#fff':CELESTE)}
+    }
+    function floralis(c,x,y){ // Floralis Genérica, the steel flower
+      c.fillStyle='#8aa0b0';c.fillRect(x-1.6,y-22,3.2,22);
+      [[-1,.98],[1,.98],[-1,.55],[1,.55],[-1,.12],[1,.12]].forEach(([m,a],i)=>{c.save();c.translate(x,y-20);c.rotate(m*a);c.beginPath();c.moveTo(0,0);c.bezierCurveTo(-15,-14,-13,-40,0,-50);c.bezierCurveTo(13,-40,15,-14,0,0);c.closePath();c.fillStyle=lin(c,-13,0,13,0,...(i%2?['#8fa6b8','#eef6fb','#7f97ab']:['#f6fbff','#b4c8d6','#7f97ab']));c.fill();c.strokeStyle='#5f7890';c.lineWidth=1;c.stroke();c.beginPath();c.moveTo(0,-3);c.lineTo(0,-46);c.stroke();c.restore()});
+      [-4,0,4].forEach(o=>{c.strokeStyle='#d9a52b';c.lineWidth=1.4;c.beginPath();c.moveTo(x,y-22);c.lineTo(x+o,y-42);c.stroke();dot(c,x+o,y-43,1.8,'#f6c23c')});
+    }
+    function mujer(c,x,y){ // Puente de la Mujer, in Puerto Madero
+      c.fillStyle='#fdfdfb';c.beginPath();c.moveTo(x-88,y-6);c.quadraticCurveTo(x,y-14,x+88,y-6);c.lineTo(x+88,y-2);c.quadraticCurveTo(x,y-9,x-88,y-2);c.closePath();c.fill();c.strokeStyle='#a9b8c6';c.lineWidth=.8;c.stroke();
+      const top=[x+58,y-92];c.strokeStyle='#ffffffdd';c.lineWidth=1.1;for(let i=0;i<13;i++){const q=i/12;c.beginPath();c.moveTo(x-22+(top[0]-x+22)*(.32+.66*q),y-10+(top[1]-y+10)*(.32+.66*q));c.lineTo(x-14+92*q*.2+76*q*.8,y-9);c.stroke()}
+      poly(c,[[x-34,y-6],[x-20,y-9],top,[x+54,y-88]],lin(c,x-30,0,x+60,0,'#ffffff','#f1f5f8','#c4d1dc'));c.strokeStyle='#9fb0bf';c.lineWidth=.9;c.beginPath();c.moveTo(x-20,y-9);c.lineTo(...top);c.stroke();c.fillStyle='#dfe6ec';c.fillRect(x-32,y-5,14,9);
+    }
+    const FRONT=['#f3e6cf','#e6d3b8','#f7efe0','#dcc6ad','#e9dcc8','#d8cdbf','#f1dccb'];
+    function porteno(c,x,y,w,h,k){ // a French-looking city block: slate mansard, balconies, sometimes a dome
+      c.fillStyle=FRONT[k%7];c.fillRect(x,y-h,w,h);c.fillStyle='#5a4a6a20';c.fillRect(x+w*.66,y-h,w*.34,h);c.fillStyle='#fffaf0';c.fillRect(x-1,y-h-2,w+2,3);
+      if(k%5===0){c.beginPath();c.moveTo(x+w*.2,y-h-2);c.quadraticCurveTo(x+w*.22,y-h-15,x+w/2,y-h-17);c.quadraticCurveTo(x+w*.78,y-h-15,x+w*.8,y-h-2);c.closePath();c.fillStyle='#64788f';c.fill();c.fillRect(x+w/2-.7,y-h-24,1.4,8)}
+      else if(k%2)poly(c,[[x,y-h-2],[x+w*.14,y-h-10],[x+w*.86,y-h-10],[x+w,y-h-2]],'#6b7d92');
+      for(let r=0;r<Math.floor(h/12);r++)for(let i=0;i<3;i++){const a=x+w*(.12+i*.29),b=y-h+5+r*12;c.fillStyle=R[(k*7+r*3+i)%400]>.45?'#4b5f80':'#7a86a0';c.fillRect(a,b,w*.16,7);c.fillStyle='#33384d88';c.fillRect(a-1,b+6,w*.16+2,1.2)}
+    }
+    function tower(c,x,y,w,h){c.fillStyle=lin(c,x,0,x+w,0,'#cfe6f2','#8fb9d2','#6f98b8');c.fillRect(x,y-h,w,h);c.fillStyle='#ffffff66';for(let q=5;q<h;q+=6)c.fillRect(x+1.5,y-h+q,w-3,1.3)} // Puerto Madero's glass
+    function jacaranda(c,x,y,h,k=0){
+      c.strokeStyle='#6a4a44';c.lineCap='round';c.lineWidth=h*.07;c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+h*.03,y-h*.3,x,y-h*.5);c.stroke();c.lineWidth=h*.04;[-1,1].forEach(m=>{c.beginPath();c.moveTo(x,y-h*.36);c.quadraticCurveTo(x+m*h*.1,y-h*.52,x+m*h*.24,y-h*.62);c.stroke()});
+      const cols=['#7f5fc4','#9a78d8','#b698ea','#cdb6f4'];for(let i=0;i<26;i++){const a=R[(k*13+i)%600]*6.28,q=Math.sqrt(R[(k*7+i+90)%600]);dot(c,x+Math.cos(a)*q*h*.38,y-h*.72+Math.sin(a)*q*h*.23,h*(.07+.05*R[(k+i*3)%600]),cols[Math.min(3,Math.floor(i/6.5))])}
+      c.fillStyle='#a98be066';c.beginPath();c.ellipse(x,y,h*.3,h*.03,0,0,7);c.fill();
+    }
+    function pitch(c){ // the foreground: a mown pitch, with a painted fileteado board along the front
+      const h=bandH(),y=H-h,k=h/64,b=y+27*k,cw=Math.max(60,W/16);
+      for(let i=-1;i*cw<W+cw;i++){c.fillStyle=i%2?'#4fa653':'#3f9448';c.beginPath();c.moveTo(i*cw,y-3*k);c.lineTo((i+1)*cw,y-3*k);c.lineTo(W/2+((i+1)*cw-W/2)*1.12,b);c.lineTo(W/2+(i*cw-W/2)*1.12,b);c.closePath();c.fill()}
+      c.fillStyle='#ffffff30';c.fillRect(0,y-3*k,W,2*k);c.strokeStyle='#ffffffd0';c.lineWidth=2.4*k;c.beginPath();c.moveTo(0,y+4*k);c.lineTo(W,y+4*k);c.stroke();c.beginPath();c.ellipse(W/2,y+4*k,130*k,15*k,0,0,Math.PI);c.stroke();
+      c.fillStyle=lin(c,0,b,0,H,'#15477e','#0f3563','#0a2444');c.fillRect(0,b,W,H-b);c.fillStyle='#f6c23c';c.fillRect(0,b,W,2.4*k);c.fillStyle='#e2455a';c.fillRect(0,b+3.4*k,W,1.5*k);c.fillStyle='#f6c23c';c.fillRect(0,H-2.4*k,W,2.4*k);
+      const m=b+(H-b)/2+1.5*k,pw=132*k,n=Math.ceil(W/pw/2);for(let i=-n;i<=n;i++){const x=W/2+i*pw,odd=Math.abs(i)%2,f=odd?['#74b8e6','#e6f5ff']:['#f6c23c','#fff3c0'];[-1,1].forEach(z=>curl(c,x+z*13*k,m+3*k,k*1.05,z,...f));odd?rose(c,x,m,10*k,'#f58a2c','#ffd9a0'):rose(c,x,m,10*k);dot(c,x+pw/2,m,2.6*k,'#f6c23c')}
+    }
+    function paintArgentina(c){
+      const S=sc(),y0=shoreY(),vw=W/S,wide=vw>620,home=front&&W>1000;
+      c.fillStyle=lin(c,0,0,0,y0,'#2f7fc8','#74b8e6','#b9dcf2','#f3e3ee','#ffd9c0');c.fillRect(0,0,W,y0+2);
+      sunOfMay(c,W*(wide?.62:.8),H*(home?.2:.25),Math.min(38,W*.055,H*.07));
+      plainCloud(c,W*.17,H*.3,S*.95,.8);plainCloud(c,W*.4,H*.15,S*.7,.65);plainCloud(c,W*.92,H*.34,S*.9,.75);plainCloud(c,W*.76,H*.45,S*.6,.6);
+      c.save();c.translate(0,y0);c.scale(S,S);
+      // glass towers far off, then the old city
+      for(let i=0,x=vw*.6;x<vw+20;i++){const w=15+R[i+12]*11;tower(c,x,-4,w,56+R[i+3]*62);x+=w+7+R[i+70]*22}
+      for(let i=0,x=-6;x<vw;i++){const w=18+R[i]*11;porteno(c,x,-8-6*R[i+60],w,26+R[i+30]*28,i);x+=w+R[i+90]*3}
+      const ox=wide?vw*.45:vw*.5;
+      if(wide){caminito(c,vw*.12,-4);barolo(c,vw*.285,-4);rosada(c,Math.max(vw*.63,ox+140),-4);floralis(c,vw*.955,-5)}
+      obelisco(c,ox,-6);
+      for(let i=0,x=6;x<vw+20;i++){const wideGap=[.63,.12].some(q=>wide&&Math.abs(x-(q===.63?Math.max(vw*.63,ox+140):vw*q))<(q===.63?84:76));if(!wideGap&&Math.abs(x-ox)>30)jacaranda(c,x,-1,34+R[i+20]*16,i);x+=26+R[i+44]*34}
+      // the promenade and its lamps
+      c.fillStyle='#e9dcc8';c.fillRect(0,-4,vw+10,7);c.fillStyle='#c9b79f';c.fillRect(0,1,vw+10,2);for(let x=18;x<vw;x+=58){c.fillStyle='#3a4660';c.fillRect(x-.6,-19,1.2,16);dot(c,x,-20,2,'#fff3c0')}
+      c.restore();
+      // the docks, holding the city's reflection
+      const wb=H-bandH()+8;c.fillStyle=lin(c,0,y0,0,wb,'#b7d9ea','#5fa3cb','#2a6a9e');c.fillRect(0,y0+2,W,wb-y0);
+      c.save();c.beginPath();c.rect(0,y0+2,W,wb-y0);c.clip();c.globalAlpha=.26;c.translate(0,y0*1.42);c.scale(1,-.42);c.drawImage(back,0,0,W,H);c.restore();
+      if(lift()){c.fillStyle=lin(c,0,y0+60,0,wb,'#2a6a9e00','#2a6a9e');c.fillRect(0,y0+60,W,wb-y0-60)}
+      c.fillStyle='#ffffffaa';c.fillRect(0,y0+2,W,1.6);
+      if(wide){c.save();c.translate(0,y0);c.scale(S,S);mujer(c,vw*.835,16);c.restore()}
+      pitch(c);
+    }
+    function colectivo(x,y,s,col){ // a city bus, painted like the old ones
+      const c=cx;c.save();c.translate(x,y);c.scale(s,s);c.fillStyle=col;c.beginPath();c.roundRect(-23,-19,46,17,4);c.fill();c.fillStyle=CREAM;c.fillRect(-23,-8.500,46,2);c.fillStyle='#f6c23c';c.fillRect(-23,-6,46,.9);
+      c.fillStyle='#dff1fa';for(let i=0;i<5;i++)c.fillRect(-20+i*8,-16.500,6.4,6.4);c.fillStyle=CREAM;c.fillRect(-14,-21,28,2.4);[-13,13].forEach(o=>{dot(c,o,-2,4,'#26324a');dot(c,o,-2,1.7,'#dfe6ec')});c.restore();
+    }
+    function livingArgentina(t){
+      const y0=shoreY(),wb=H-bandH(),S=sc(),T=calm.matches?0:t,c=cx;
+      const run=(o,v)=>((o+T/v)%(W+160)+W+160)%(W+160)-80;
+      colectivo(run(W*.3,26),y0+1,S*.95,'#d8392f');colectivo(W-run(W*.05,34),y0+1,S*.95,'#1f6fb8');
+      c.save();c.beginPath();c.rect(0,y0,W,wb-y0-4);c.clip();
+      for(let i=0;i<46;i++){const k=R[i+250],y=y0+4+k*(wb-y0-12),w=(8+R[i]*26)*(.4+k);c.globalAlpha=.2+.3*Math.abs(Math.sin(T/900+i*1.7));c.fillStyle=i%3?'#ffffff':'#f3dcf5';c.fillRect(((R[i+300]*W+T/240*(i%2?1:-1))%W+W)%W,y,w,1.3)}c.restore();c.globalAlpha=1;
+      sail(run(W*.2,170),y0+(wb-y0)*(lift()?.2:.58),S*.8,T,CELESTE);sail(run(W*.6,260),y0+(wb-y0)*(lift()?.12:.3),S*.5,T,'#f6b40e');
+      for(let i=0;i<26;i++){const x=((R[i+40]*W+T/(38+i*3))%(W+40))-20,y=y0-S*150*R[i+90]+((T/(26+i)+R[i]*400)%(150*S+20))-S*20;if(y>y0-2)continue;c.save();c.translate(x,y);c.rotate(T/700+i);c.fillStyle=i%3?'#a98be0':'#cdb6f4';c.beginPath();c.ellipse(0,0,3.2*S+.6,1.6*S+.4,0,0,7);c.fill();c.restore()} // jacaranda petals on the wind
+    }
+    // ---------- The blaster: a small bearded number 10 who juggles a ball and kicks it at the ships ----------
+    function ball(c,x,y,r,a){
+      c.save();c.translate(x,y);c.rotate(a);dot(c,0,0,r,'#fff');c.save();c.beginPath();c.arc(0,0,r,0,7);c.clip();const five=(X,Y,q,o)=>{c.beginPath();for(let i=0;i<5;i++){const t=o+i*Math.PI*.4;c.lineTo(X+Math.sin(t)*q,Y-Math.cos(t)*q)}c.closePath();c.fillStyle='#1d2a44';c.fill()};
+      five(0,0,r*.4,0);c.strokeStyle='#1d2a44';c.lineWidth=r*.1;for(let i=0;i<5;i++){const t=i*Math.PI*.4;c.beginPath();c.moveTo(Math.sin(t)*r*.4,-Math.cos(t)*r*.4);c.lineTo(Math.sin(t)*r*.8,-Math.cos(t)*r*.8);c.stroke();five(Math.sin(t)*r*.98,-Math.cos(t)*r*.98,r*.34,t+Math.PI)}
+      c.restore();c.beginPath();c.arc(0,0,r,0,7);c.strokeStyle=INK;c.lineWidth=Math.max(1,r*.14);c.stroke();c.restore();
+    }
+    const kickSide=()=>(G?G.aim||0:0)<0?-1:1;
+    const spot=()=>[W/2+kickSide()*30*gunScale(),groundY()+2-22*gunScale()]; // where the ball leaves his boot
+    function limb(c,pts,w,f){c.lineCap=c.lineJoin='round';const path=()=>{c.beginPath();c.moveTo(...pts[0]);pts.length>2?c.quadraticCurveTo(...pts[1],...pts[2]):c.lineTo(...pts[1])};path();c.strokeStyle=INK;c.lineWidth=w+2.6;c.stroke();path();c.strokeStyle=f;c.lineWidth=w;c.stroke()}
+    function drawTen(t){
+      const c=cx,s=gunScale(),b=fx.find(f=>f.kind==='beam'),k=b?Math.min(1,(t-b.t0)/b.life):1,kick=b?Math.sin(Math.PI*Math.min(1,.35+k*.65)):0,m=kickSide(),T=calm.matches?0:t,beat=(T%900)/900,up=4*beat*(1-beat),SKIN='#f0bd93',HAIR='#5a3620';
+      const line=(w=1.5)=>{c.strokeStyle=INK;c.lineWidth=w;c.stroke()};
+      c.save();c.translate(W/2,groundY()+16);c.scale(s,s);
+      c.fillStyle='#0d2c4f40';c.beginPath();c.ellipse(0,1,27,4.5,0,0,7);c.fill();
+      c.scale(m,1);const tap=b?0:Math.max(0,1-Math.min(beat,1-beat)*7)*5,bob=b?0:-up*1.2;c.translate(0,bob);
+      // legs: he stands on one and kicks with the other
+      const boot=(x,y,r)=>{c.save();c.translate(x,y);c.rotate(r);c.beginPath();c.moveTo(-5,-5);c.lineTo(4,-5);c.quadraticCurveTo(14,-3,13,3);c.lineTo(-5,3);c.closePath();c.fillStyle='#f6c23c';c.fill();line();c.fillStyle='#fff';c.fillRect(1,-3.500,5,1.4);c.restore()};
+      limb(c,[[-6,-27],[-9,-15],[-7,-5-bob]],8,SKIN);limb(c,[[-8.4,-14],[-7,-5-bob]],8.4,'#fff');boot(-7,-2-bob,Math.PI*0);
+      const foot=b?[17+15*kick,-8-24*kick]:[17,-5-tap],knee=b?[17+3*kick,-20-3*kick]:[14,-18-tap*.5];
+      limb(c,[[6,-27],knee,foot],8,SKIN);limb(c,[[(knee[0]+foot[0])/2,(knee[1]+foot[1])/2],foot],8.4,'#fff');boot(foot[0]+1,foot[1]+1,b?-.9*kick:-.25);
+      // shorts
+      c.beginPath();c.moveTo(-14,-37);c.lineTo(14,-37);c.lineTo(15+3*kick,-22-3*kick);c.lineTo(2,-23);c.lineTo(0,-28);c.lineTo(-2,-22);c.lineTo(-15,-22);c.closePath();c.fillStyle='#1d2a44';c.fill();line();
+      c.save();c.rotate(-.09*kick);
+      // back arm, shirt, number
+      const wave=b?-10*kick:Math.sin(T/450)*2;
+      limb(c,[[-13,-56],[-24,-52],[-27,-42+wave]],6.4,SKIN);limb(c,[[-13,-56],[-20,-54]],9.5,'#74b8e6');
+      limb(c,[[13,-56],[24,-54],[28,-45-wave]],6.4,SKIN);limb(c,[[13,-56],[20,-54.5]],9.5,'#74b8e6');
+      const shirt=()=>{c.beginPath();c.moveTo(-14,-60);c.quadraticCurveTo(0,-65,14,-60);c.lineTo(15,-36);c.quadraticCurveTo(0,-33,-15,-36);c.closePath()};
+      c.save();shirt();c.fillStyle='#fff';c.fill();c.clip();c.fillStyle='#74b8e6';[-16,-7.2,1.6,10.4].forEach(x=>c.fillRect(x,-66,4.8,34));c.fillStyle='#10284a1c';c.fillRect(m>0?7:-16,-66,9,34);c.restore();shirt();line();
+      c.save();c.scale(m,1);c.font='800 17px Manrope,system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';c.lineWidth=4;c.strokeStyle='#fff';c.strokeText('10',0,-46.5);c.fillStyle=INK;c.fillText('10',0,-46.5);c.restore();
+      // head: tousled brown hair, a full short beard and a big smile
+      c.fillStyle=SKIN;c.fillRect(-4,-65,8,6);
+      const HY=-79;[-1,1].forEach(q=>{dot(c,q*16.500,HY+1,4.2,INK);dot(c,q*16.500,HY+1,3,SKIN)});
+      c.beginPath();c.ellipse(0,HY,16.5,17.5,0,0,7);c.fillStyle=SKIN;c.fill();line(1.8);
+      c.save();c.beginPath();c.ellipse(0,HY,15.700,16.700,0,0,7);c.clip();
+      c.beginPath();c.moveTo(-18,HY+1);c.quadraticCurveTo(-13,HY+3,-10.5,HY+6);c.quadraticCurveTo(0,HY+2.4,10.5,HY+6);c.quadraticCurveTo(13,HY+3,18,HY+1);c.lineTo(18,HY+20);c.lineTo(-18,HY+20);c.closePath();c.fillStyle='#8a4f2b';c.fill();c.restore();
+      c.beginPath();c.moveTo(-6.5,HY+7.6);c.quadraticCurveTo(0,HY+9.5,6.5,HY+7.6);c.quadraticCurveTo(4.5,HY+14,0,HY+14);c.quadraticCurveTo(-4.5,HY+14,-6.5,HY+7.6);c.closePath();c.fillStyle='#fff';c.fill();line(1.2);
+      c.beginPath();c.moveTo(-1.8,HY+3.5);c.quadraticCurveTo(0,HY+5,1.8,HY+3.5);line(1.4);
+      [-1,1].forEach(q=>{c.fillStyle='#fff';c.beginPath();c.ellipse(q*6,HY-2.5,3.4,4,0,0,7);c.fill();dot(c,q*6+1,HY-3.2,2.1,'#3a2618');dot(c,q*6+1.7,HY-4,.8,'#fff');c.beginPath();c.moveTo(q*9.6,HY-8);c.quadraticCurveTo(q*6,HY-10,q*2.8,HY-7.7);c.strokeStyle=HAIR;c.lineWidth=2.2;c.lineCap='round';c.stroke()});
+      c.beginPath();c.moveTo(-17,HY-2);c.bezierCurveTo(-21,HY-14,-14,HY-23,-4,HY-22);c.bezierCurveTo(2,HY-27,14,HY-23,16,HY-14);c.bezierCurveTo(19,HY-10,18,HY-5,17,HY-2);c.quadraticCurveTo(15,HY-7,13,HY-9);c.quadraticCurveTo(5,HY-9,1,HY-14);c.quadraticCurveTo(-3,HY-9,-12,HY-9);c.quadraticCurveTo(-15,HY-7,-17,HY-2);c.closePath();c.fillStyle=HAIR;c.fill();line(1.6);
+      c.strokeStyle='#8a5a38';c.lineWidth=1.3;[[-10,-13,-5,-19],[-1,-17,5,-21],[8,-13,13,-17]].forEach(([a,d,e,g])=>{c.beginPath();c.moveTo(a,HY+d);c.quadraticCurveTo(a+1,HY+g+1,e,HY+g);c.stroke()});
+      c.restore();
+      if(!b)ball(c,25,-15-tap-up*30,7,T/260);
+      c.restore();
+    }
+    // The kicked ball flies to the ship, leaving a sky-blue and white trail.
+    function kicked(f,k){
+      const c=cx,[mx,my]=spot(),q=Math.min(1,k*1.5),px=mx+(f.x-mx)*q,py=my+(f.y-my)*q,a=Math.max(0,1-k),r=gunScale()*7*(1-.25*q);
+      c.globalAlpha=a*.85;c.lineCap='round';const u=Math.max(0,q-.55),sx=mx+(f.x-mx)*u,sy=my+(f.y-my)*u,nx=-(f.y-my),ny=f.x-mx,d=Math.hypot(nx,ny)||1;
+      [[-.55,CELESTE],[0,'#ffffff'],[.55,CELESTE]].forEach(([o,col])=>{c.strokeStyle=col;c.lineWidth=r*.55;c.beginPath();c.moveTo(sx,sy);c.lineTo(px+nx/d*o*r,py+ny/d*o*r);c.stroke()});
+      c.globalAlpha=k<.67?1:Math.max(0,3*(1-k));ball(c,px,py,r,k*9);
     }
 
     // ---------- Stars: every verb has a bronze, a silver, a gold and a trophy ----------
     const BRONZE=3;
     const TIER={bronze:{name:'Bronze',rule:'The basic verb, right three times',of:BRONZE},silver:{name:'Silver',rule:'All six persons in one tense',of:6},gold:{name:'Gold',rule:'All four tenses, any persons',of:4},legendary:{name:'Legendary',rule:'All four tenses in all six persons',of:24}};
     const prize=k=>`${k} ${k==='legendary'?'trophy':'star'}`;
-    const has=(es,k)=>!!save.won[es]?.includes(k),count=(k,list=ORDER)=>list.filter(es=>has(es,k)).length;
-    const mine=()=>ORDER.filter(es=>save.pick.includes(es)); // may be empty: then nothing can start
-    const met=es=>save.met.includes(es);
+    const has=(es,k)=>!!my().won[es]?.includes(k),count=(k,list=ORDER)=>list.filter(es=>has(es,k)).length;
+    const mine=()=>ORDER.filter(es=>my().pick.includes(es)); // may be empty: then nothing can start
+    const met=es=>my().met.includes(es);
     // How far a verb is towards an award. Right answers add up across rounds and levels.
     function progress(es,k){
-      if(has(es,k))return TIER[k].of;const g=save.got[es]||{},per=t=>WHO.filter(p=>g[t+'|'+p]).length;
+      if(has(es,k))return TIER[k].of;const g=my().got[es]||{},per=t=>WHO.filter(p=>g[t+'|'+p]).length;
       return k==='bronze'?Math.min(BRONZE,g.base||0):k==='silver'?Math.max(...CONJ.map(per)):k==='gold'?CONJ.filter(per).length:CONJ.reduce((a,t)=>a+per(t),0);
     }
     // A right answer, typed without being shown it, counts for that verb. Returns the awards it has just earned.
     function credit(it){
-      const g=save.got[it.es]??={},k=formKey(it);g[k]=(g[k]||0)+1;if(!met(it.es))save.met.push(it.es);
-      const now=AWARDS.filter(a=>!has(it.es,a)&&progress(it.es,a)>=TIER[a].of);if(now.length)save.won[it.es]=[...(save.won[it.es]||[]),...now];return now;
+      const g=my().got[it.es]??={},k=formKey(it);g[k]=(g[k]||0)+1;if(!met(it.es))my().met.push(it.es);
+      const now=AWARDS.filter(a=>!has(it.es,a)&&progress(it.es,a)>=TIER[a].of);if(now.length)my().won[it.es]=[...(my().won[it.es]||[]),...now];return now;
     }
     const formsAt=n=>n?(n===1?[save.two.t]:save.three.t).flatMap(t=>(n===1?save.two:save.three).p.map(p=>t+'|'+p)):['base'];
     // The round's list of prompts, as [verb, form]. It favours verbs you miss, verbs still short of this level's stars, and forms not yet recalled.
     function plan(n){
-      const forms=formsAt(n),got=(es,f)=>save.got[es]?.[f]||0,sum=es=>forms.reduce((a,f)=>a+Math.min(3,got(es,f)),0);
-      const rank=Object.fromEntries(mine().map((es,i)=>[es,(met(es)?0:1000+i)+(LEVELS[n].wins.every(k=>has(es,k))?100:0)+sum(es)-3*(save.miss[es]||0)]));
+      const forms=formsAt(n),got=(es,f)=>my().got[es]?.[f]||0,sum=es=>forms.reduce((a,f)=>a+Math.min(3,got(es,f)),0);
+      const rank=Object.fromEntries(mine().map((es,i)=>[es,(met(es)?0:1000+i)+(LEVELS[n].wins.every(k=>has(es,k))?100:0)+sum(es)-3*(my().miss[es]||0)]));
       const due=shuffle([...mine()]).sort((a,b)=>rank[a]-rank[b]),old=due.filter(met),fresh=due.filter(es=>!met(es)).slice(0,FRESH);
       const seq=[...fresh,...old].slice(0,LEVELS[n].most),pairs=seq.length*forms.length;
       const size=!n?seq.length*(seq.length<6?4:seq.length<9?3:2):pairs>=ROUND?ROUND:pairs*Math.ceil(12/pairs);
@@ -1473,7 +1738,7 @@ const ES=(()=>{
       const order=G.order,ok=all.filter(es=>!(G.teach.has(es)&&G.spawned<order.indexOf(es)*3)&&(G.seen[es]===undefined||G.spawned-G.seen[es]>=2));
       const pool=ok.length?ok:G.ships.length?[]:all;if(!pool.length)return null;
       const fresh=pool.find(es=>G.teach.has(es));if(fresh)return fresh;
-      const weight=es=>G.L.endless?1+Math.min(4,save.miss[es]||0)+(G.missed.has(es)?2:0):G.need[es];
+      const weight=es=>G.L.endless?1+Math.min(4,my().miss[es]||0)+(G.missed.has(es)?2:0):G.need[es];
       let r=Math.random()*pool.reduce((a,es)=>a+weight(es),0);return pool.find(es=>(r-=weight(es))<=0)||pool[0];
     }
     // ---------- Speed: one slider per level. It never affects the stars. ----------
@@ -1485,17 +1750,18 @@ const ES=(()=>{
     // Tips: the basic endings, on screen while playing levels 2 and 3. That is practice, so an answer counts for no star or trophy
     // if tips were on at any time while its ship was falling.
     // Only the tenses in the round. The first set is for -ar verbs, the second for -er and -ir.
-    const TIPS={pres:'-o -as -a -amos -áis -an <i>/</i> -o -es -e -emos -éis -en',pret:'-é -aste -ó -amos -asteis -aron <i>/</i> -í -iste -ió -imos -isteis -ieron',impf:'-aba -abas -aba -ábamos -abais -aban <i>/</i> -ía -ías -ía -íamos -íais -ían',fut:'whole verb + -é -ás -á -emos -éis -án'};
+    const TIPS=()=>local({pres:'-o -as -a -amos -áis -an <i>/</i> -o -es -e -emos -éis -en',pret:'-é -aste -ó -amos -asteis -aron <i>/</i> -í -iste -ió -imos -isteis -ieron',impf:'-aba -abas -aba -ábamos -abais -aban <i>/</i> -ía -ías -ía -íamos -íais -ían',fut:'whole verb + -é -ás -á -emos -éis -án'},
+      {pres:'-o -ás -a -amos -an <i>/</i> -o -és <i>or</i> -ís -e -emos -en',pret:'-é -aste -ó -amos -aron <i>/</i> -í -iste -ió -imos -ieron',impf:'-aba -abas -aba -ábamos -aban <i>/</i> -ía -ías -ía -íamos -ían',fut:'whole verb + -é -ás -á -emos -án'});
     const tipsOn=()=>!!(G?.conj&&save.tips);
     function showTips(){
       const on=tipsOn(),e=$('gmTips');e.hidden=!on;if(!on)return;G.tipped=true;G.ships.forEach(s=>s.tipped=true);
-      e.innerHTML=G.ts.map(t=>`<span><b>${TENSES[t][0]}</b> ${TIPS[t]}</span>`).join('')+'<small>Practice: no stars or trophies</small>';
+      e.innerHTML=G.ts.map(t=>`<span><b>${TENSES[t][0]}</b> ${TIPS()[t]}</span>`).join('')+'<small>Practice: no stars or trophies</small>';
     }
     // Applies the "Show the answer" choice, at the start of a round and after a change on the pause screen.
     function showAnswers(){
       const first=save.show==='first',always=save.show==='always';
       G.teach=new Set(first&&!G.L.endless?Object.keys(G.pool).filter(es=>!met(es)&&G.seen[es]===undefined):[]);G.order=[...G.teach];
-      G.newT=new Set(first?G.ts.filter(t=>!save.tdone.includes(t)&&!G.hadT.has(t)):[]);if(always)G.tipped=true;
+      G.newT=new Set(first?G.ts.filter(t=>!my().tdone.includes(t)&&!G.hadT.has(t)):[]);if(always)G.tipped=true;
       for(const s of G.ships){ // ships already falling: once an answer has been on show, it can't count
         if(always)s.teach=s.always=s.tipped=true;
         else if(s.always||(s.teach&&!first)){s.teach=s.always=false;s.tipped=true}
@@ -1544,9 +1810,9 @@ const ES=(()=>{
       G.ships=G.ships.filter(o=>o!==s);G.hits++;G.shots++;G.streak++;G.top=Math.max(G.top,G.streak);
       const pts=(s.teach?50:100+Math.round(100*(1-s.p)))*mult();G.score+=pts;
       if(!G.L.endless){if(s.teach&&!s.always)G.pool[s.es].push(formKey(it));else G.need[s.es]--} // a shown answer still has to be recalled
-      if(!s.teach&&save.miss[s.es])save.miss[s.es]--;
-      const fresh=s.teach||s.tipped?[]:credit(it);if(s.tipped&&!met(s.es))save.met.push(s.es);fresh.forEach(k=>G.won.push([s.es,k]));
-      fx.push({kind:'beam',x,y,t0:now,life:300},{kind:'word',it,x,y,t0:now,life:1300});
+      if(!s.teach&&my().miss[s.es])my().miss[s.es]--;
+      const fresh=s.teach||s.tipped?[]:credit(it);if(s.tipped&&!met(s.es))my().met.push(s.es);fresh.forEach(k=>G.won.push([s.es,k]));
+      fx.push({kind:'beam',x,y,t0:now,life:local(300,420)},{kind:'word',it,x,y,t0:now,life:1300});
       if(!calm.matches)fx.push({kind:'bits',x,y,t0:now,life:650,bits:petals()});
       say(`${exactly(it,typed)?'':'Spelled '}${say2(it)} = ${meaning(it)}. +${pts}${fresh.length?`. <b>${cap(fresh.map(prize).join(' and '))} for ${s.es}!</b>`:''}`,'good');
       fresh.length?sfx.star():sfx.hit();hud();keep();if(!G.L.endless&&left()<=0)finish(true);
@@ -1566,6 +1832,7 @@ const ES=(()=>{
         over.hidden=true;G.held=null;G.ships.forEach(s=>s.p=Math.max(0,s.p-.2));say('That’s it. It will come back soon.','good');return setMode('play');
       }
       const s=G.ships.find(o=>exactly(o.it,typed))||G.ships.find(o=>right(o.it,typed));if(s)return hit(s,typed);
+      const tu=G.ships.find(o=>o.it.tu&&tidy(typed).toLowerCase().replace(/^tú /,'')===o.it.tu);if(tu)return again(`<b>${tu.it.tu}</b> goes with tú, in Spain. With vos the stress moves to the end, and the stem stays plain.`);
       const plain=G.ships.find(o=>loosely(o.it,typed));if(plain)return again(markHint(plain.it,typed));
       if(G.ships.some(o=>bySound(o.it,typed)))return again(soundOnly);
       const it=exact[tidy(typed).toLowerCase()]?.[0]||known[fold(typed)]||Object.values(ITEMS).find(i=>bySound(i,typed));
@@ -1577,7 +1844,7 @@ const ES=(()=>{
     }
     function land(s){
       const it=s.it;
-      G.ships=G.ships.filter(o=>o!==s);G.shields--;G.streak=0;G.missed.add(s.es);G.items.set(it.word,it);save.miss[s.es]=Math.min(9,(save.miss[s.es]||0)+1);keep();
+      G.ships=G.ships.filter(o=>o!==s);G.shields--;G.streak=0;G.missed.add(s.es);G.items.set(it.word,it);my().miss[s.es]=Math.min(9,(my().miss[s.es]||0)+1);keep();
       if(!G.L.endless){const q=G.pool[s.es];q.unshift(formKey(it));if(q.length<8){q.push(formKey(it));G.need[s.es]++}}else G.retry[s.es]=formKey(it); // ask it again, twice
       G.seen[s.es]=G.spawned;
       fx.push({kind:'flash',t0:performance.now(),life:350});sfx.miss();hud();input.value='';
@@ -1590,8 +1857,8 @@ const ES=(()=>{
     const focusLater=id=>setTimeout(()=>{const b=$(id);if(b&&!over.hidden)b.focus({preventScroll:true})},700);
     const list=a=>`<div class="gm-verbs">${a.map(it=>`<div><span class="gm-tr">${split(it)}</span><small>${meaning(it)}</small></div>`).join('')}</div>`;
     function finish(won){
-      const g=G,n=g.n,id=g.L.id+(g.L.endless?'e':''),best=save.best[id]||0,record=g.score>best&&!g.tipped;if(record)save.best[id]=g.score;
-      if(won)save.tdone=[...new Set([...save.tdone,...g.ts])];keep();badge();
+      const g=G,n=g.n,id=g.L.id+(g.L.endless?'e':''),best=my().best[id]||0,record=g.score>best&&!g.tipped;if(record)my().best[id]=g.score;
+      if(won)my().tdone=[...new Set([...my().tdone,...g.ts])];keep();badge();
       G.ships=[];input.disabled=true;setMode('end');if(won)sfx.win();
       const miss=[...g.items.values()],w=g.won,all=mine().length&&LEVELS[n].wins.every(k=>count(k,mine())===mine().length),next=won&&all&&n<2,grow=won&&all&&nextSet(),stars=w.filter(x=>x[1]!=='legendary').length,cups=w.length-stars;
       const title=w.length===1?`${cap(prize(w[0][1]))} for ${w[0][0]}!`:w.length?[stars&&many(stars,'star'),cups&&`${cups} ${cups>1?'trophies':'trophy'}`].filter(Boolean).join(' and ')+' earned!':won?'Round cleared':g.L.endless?'Good run':'The city needs another try';
@@ -1599,14 +1866,14 @@ const ES=(()=>{
       over.innerHTML=`<div class="gm-card">${w.length?`<div class="gm-won">${AWARDS.filter(k=>w.some(x=>x[1]===k)).map(k=>star(k,true,84)).join('')}</div>`:''}<h2>${title}</h2>
         ${w.length>1?`<ul class="gm-earned">${w.map(([es,k])=>`<li>${star(k,true,22)} ${es}</li>`).join('')}</ul>`:''}
         <div class="gm-figs"><span><b>${g.score.toLocaleString('en')}</b>points${record&&best?', new best':''}</span><span><b>${g.hits}</b>verbs hit</span><span><b>${g.top}</b>best streak</span><span><b>${g.shots?Math.round(100*g.hits/(g.shots+g.missed.size)):0}%</b>accuracy</span></div>
-        ${miss.length?`<h3>Worth another look</h3>${list(miss)}`:won?'<p>Nothing got through. ¡Estupendo!</p>':''}
+        ${miss.length?`<h3>Worth another look</h3>${list(miss)}`:won?'<p>Nothing got through. '+local('¡Estupendo!','¡Buenísimo!')+'</p>':''}
         <div class="gm-row"><button class="red" id="gmMain">${main}</button>${next?'<button class="plain" id="gmAgain">Play again</button>':''}${grow?'<button class="plain" id="gmGrow">Add the next four verbs</button>':''}<button class="plain" id="gmBack">Choose verbs</button><button class="plain" id="gmMenu">Home</button></div></div>`;
       over.hidden=false;over.scrollTop=0;say('');G=null;const again=()=>begin(n,g.L.endless);
       $('gmMain').onclick=next?()=>brief(n+1):again;if(next)$('gmAgain').onclick=again;if(grow)$('gmGrow').onclick=()=>{addNext();brief(n)};$('gmBack').onclick=()=>choose(n);$('gmMenu').onclick=menu;focusLater('gmMain');
     }
     // ---------- Choosing verbs, four at a time ----------
     const nextSet=()=>SETS.find(s=>s.verbs.some(es=>!mine().includes(es)));
-    const addNext=()=>{const s=nextSet();if(s){save.pick=[...new Set([...mine(),...s.verbs])];keep()}return s};
+    const addNext=()=>{const s=nextSet();if(s){my().pick=[...new Set([...mine(),...s.verbs])];keep()}return s};
     function choose(n){ // n: the level to go back to, or nothing for the home screen
       screen=()=>choose(n);
       G=null;fx=[];setMode('menu');scene(false);$('gmHud').hidden=true;$('gmBar').style.width='0';
@@ -1621,7 +1888,7 @@ const ES=(()=>{
         $('gmHint').textContent=note||`${on.length} of ${ORDER.length} verbs chosen. `+(on.length?'The sets run from the most common verbs to the trickiest.':'Choose at least one to play.');
         $('gmSets').innerHTML=SETS.map((x,i)=>{const c=x.verbs.filter(es=>on.includes(es)).length;return `<section><header><small>Verbs ${i*4+1} to ${i*4+4}</small><b>${x.name}</b><button class="gm-set" id="gm-set-${i}" data-set4="${i}">${c===4?'Take out all four':'Add all four'}</button></header><div>${x.verbs.map(es=>{const p=progress(es,'legendary'),b=progress(es,'bronze');return `<button class="gm-verb ${has(es,'legendary')?'full':''}" data-pick="${es}" aria-pressed="${on.includes(es)}"><i>${on.includes(es)?'✓':''}</i><b>${es}</b><small>${V[es].en}</small><span class="st">${starRow(es,20)}</span><small class="pr">${AWARDS.every(k=>has(es,k))?'Mastered':p||has(es,'bronze')?`${p} of 24 forms`:b?`${b} of ${BRONZE} for bronze`:'Not started'}</small></button>`}).join('')}</div></section>`}).join('');
       };
-      const set=(a,note)=>{save.pick=a;keep();show(note)};
+      const set=(a,note)=>{my().pick=a;keep();show(note)};
       over.querySelector('.gm-card').onclick=e=>{
         const b=e.target.closest('button');if(!b)return;const on=mine(),{pick:es,set4}=b.dataset;
         if(es){const add=!on.includes(es);set(add?[...on,es]:on.filter(x=>x!==es));over.querySelector(`[data-pick="${es}"]`).focus({preventScroll:true})}
@@ -1648,7 +1915,7 @@ const ES=(()=>{
         $('gmOpts').innerHTML=(n?`<h3>${n===1?'Tense (one at a time)':'Tenses'}</h3><div class="gm-chips">${CONJ.map(k=>chip('t',k,...TENSES[k],o.t.includes(k))).join('')}</div>
           <h3>Persons</h3><div class="gm-chips">${Object.entries(PERSONS6).map(([k,[a,b]])=>chip('p',k,a,b,o.p.includes(k))).join('')}</div>`:'')+`
           ${practiceBox('gmP',n>0,n>0)}
-          <h3>Spelling</h3><div class="gm-chips">${chip('x','exact','Exact accents',save.exact?'hable for hablé doesn’t count':'hable for hablé is fine too',save.exact)}${chip('x','phonetic','Phonetic',save.phonetic?'ather for hacer counts too':'ather for hacer doesn’t count',save.phonetic)}</div>`;;
+          <h3>Spelling</h3><div class="gm-chips">${chip('x','exact','Exact accents',save.exact?'hable for hablé doesn’t count':'hable for hablé is fine too',save.exact)}${chip('x','phonetic','Phonetic',save.phonetic?local('ather','aser')+' for hacer counts too':local('ather','aser')+' for hacer doesn’t count',save.phonetic)}</div>`;;
         $('gmMain').disabled=$('gmEndless').disabled=none;if(none){$('gmTable').innerHTML='';return}
         const it=item(ex,'base');
         $('gmTable').innerHTML=`<h3>Your verbs</h3><div class="gm-mine">${all.map(es=>`<button data-ex="${es}" aria-pressed="${es===ex}"><b>${es}</b> <small>${V[es].en}</small></button>`).join('')}</div>`+(n?`<h3>How ${ex} changes</h3><div class="gm-scroll"><table><thead><tr><th></th>${o.t.map(t=>`<th>${TENSES[t][0]}</th>`).join('')}</tr></thead><tbody>${o.p.map(p=>`<tr><th>${PERSONS6[p][1]}</th>${o.t.map(t=>`<td class="gm-tr">${split(item(ex,t+'|'+p))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:`<p>You’ll see “to ${V[ex].en}” and type <b>${ex}</b>. It sounds like <b>${it.sound}</b>.</p>`)+(n?'<p class="gm-note">Choose a verb to see how it changes.</p>':'');
@@ -1673,13 +1940,13 @@ const ES=(()=>{
     const shown=()=>$('page6').classList.contains('active');
     function menu(){
       screen=menu;
-      G=null;fx=[];input.value='';input.disabled=true;setMode('menu');$('gmHud').hidden=true;$('gmBar').style.width='0';badge();
+      G=null;fx=[];region();input.value='';input.disabled=true;setMode('menu');$('gmHud').hidden=true;$('gmBar').style.width='0';badge();
       const at=save.level in LEVELS?save.level:0,on=mine();
       over.className='gm-over front';scene(true);
-      over.innerHTML=`<div class="gm-home"><div class="gm-hero"><div class="gm-logo"><h2>Verb <span>Blaster</span></h2><p>Defend Barcelona. Type each verb in Spanish before it lands.</p>
+      over.innerHTML=`<div class="gm-home"><div class="gm-hero"><div class="gm-logo"><h2>Verb <span>Blaster</span></h2><p>Defend ${local('Barcelona','Buenos Aires')}. Type each verb in Spanish before it lands.</p>
           <button class="gm-play" id="gmMain">${star(LEVELS[at].wins.at(-1),true,38)}<span><b>${on.length?`Play level ${at+1}`:'Choose verbs'}</b><small>${on.length?`with your ${many(on.length,'verb')}`:'to start playing'}</small></span></button></div>
         <div class="gm-case"><h3>Your trophy case</h3>${AWARDS.map(k=>`<div>${star(k,count(k)>0,38)}<span><b>${TIER[k].name}</b><small>${TIER[k].rule}</small></span><strong>${count(k)}<small> of ${ORDER.length} verbs</small></strong></div>`).join('')}</div></div>
-        <div class="gm-tiles">${LEVELS.map((L,i)=>`<button data-gl="${i}" ${i===at?'aria-current="true"':''} class="${L.wins.every(k=>count(k)===ORDER.length)?'full':''}"><small>Level ${i+1}</small><b>${L.name}</b><span class="vs">${L.text}</span><span class="st">${L.wins.map(k=>`<span>${star(k,count(k,on)>0,k==='legendary'?34:30)}<small>${count(k,on)} of ${on.length}</small></span>`).join('')}</span><small class="best">${save.best[L.id]?`Best ${save.best[L.id].toLocaleString('en')}`:'No best score yet'}${save.best[L.id+'e']?` · Endless ${save.best[L.id+'e'].toLocaleString('en')}`:''}</small></button>`).join('')}
+        <div class="gm-tiles">${LEVELS.map((L,i)=>`<button data-gl="${i}" ${i===at?'aria-current="true"':''} class="${L.wins.every(k=>count(k)===ORDER.length)?'full':''}"><small>Level ${i+1}</small><b>${L.name}</b><span class="vs">${L.text}</span><span class="st">${L.wins.map(k=>`<span>${star(k,count(k,on)>0,k==='legendary'?34:30)}<small>${count(k,on)} of ${on.length}</small></span>`).join('')}</span><small class="best">${my().best[L.id]?`Best ${my().best[L.id].toLocaleString('en')}`:'No best score yet'}${my().best[L.id+'e']?` · Endless ${my().best[L.id+'e'].toLocaleString('en')}`:''}</small></button>`).join('')}
           <button id="gmVerbs" class="pickt"><small>Verbs and stars</small><b>${on.length} of ${ORDER.length} chosen</b><span class="vs">See the stars on every verb, and add more, four at a time.</span><span class="cta">Choose verbs</span></button></div></div>`;
       over.hidden=false;over.scrollTop=0;say('');if(shown())scrollTo({top:0});over.querySelectorAll('[data-gl]').forEach(b=>b.onclick=()=>brief(+b.dataset.gl));
       $('gmMain').onclick=()=>on.length?brief(at):choose(at);$('gmVerbs').onclick=()=>choose();

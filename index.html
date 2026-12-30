@@ -1889,7 +1889,10 @@ const ES=(()=>{
       if(G.wait<=0&&G.ships.length<max)spawn();
       for(const s of G.ships){s.p+=dt/s.time;if(s.p>=1){land(s);break}}
     }
-    function say(html,cls=''){const e=$('gmSay');e.className='gm-say '+cls;e.innerHTML=html}
+    // A verdict on the last word goes as soon as the next one is begun, or it looks like a verdict on that. Spelling tips stay: that word is still being fixed.
+    let verdict=false;
+    function say(html,cls='',v=false){const e=$('gmSay');e.className='gm-say '+cls;e.innerHTML=html;verdict=v}
+    const edited=()=>{if(verdict)say('')};
     function hud(){
       $('gmLevel').textContent=`Level ${G.n+1}: ${G.L.name}${G.L.endless?', endless':''}`;$('gmScore').textContent=`${G.score.toLocaleString('en')} points`;
       $('gmStreak').textContent=G.streak>1?`${G.streak} in a row${mult()>1?`, ×${mult()}`:''}`:'';
@@ -1916,7 +1919,7 @@ const ES=(()=>{
       const again=(msg)=>{input.value=typed;say(msg,'bad');sfx.bad()}; // leave the word there to be fixed, at no cost
       if(mode==='miss'){
         const it=G.held.it;
-        if(!right(it,typed))return loosely(it,typed)?again(markHint(it,typed)):bySound(it,typed)?again(soundHint(it,typed)):say(`${(m=>m?nearTip(it,m):'Not quite.')(nearMiss(it,typed))} Type ${save.phonetic?say2(it):`<b>${it.word}</b>`}.`,'bad');
+        if(!right(it,typed))return loosely(it,typed)?again(markHint(it,typed)):bySound(it,typed)?again(soundHint(it,typed)):say(`${(m=>m?nearTip(it,m):'Not quite.')(nearMiss(it,typed))} Type ${save.phonetic?say2(it):`<b>${it.word}</b>`}.`,'bad',true);
         over.hidden=true;G.held=null;G.ships.forEach(s=>s.p=Math.max(0,s.p-.2));say('That’s it. It will come back soon.','good');return setMode('play');
       }
       const s=G.ships.find(o=>exactly(o.it,typed))||G.ships.find(o=>right(o.it,typed));if(s)return hit(s,typed);
@@ -1926,9 +1929,9 @@ const ES=(()=>{
       const it=exact[tidy(typed).toLowerCase()]?.[0]||known[fold(typed)]||Object.values(ITEMS).find(i=>bySound(i,typed));
       if(!it){const c=G.ships.map(o=>({o,m:nearMiss(o.it,typed)})).filter(x=>x.m).sort((x,y)=>x.m.cost-y.m.cost)[0];if(c)return again(`Close! ${nearTip(c.o.it,c.m)||`Check the spelling for “${c.o.it.main}”.`}`)}
       G.shots++;G.streak=0;sfx.bad();hud();
-      if(!it)return say(G.conj?'That isn’t one of these verb forms. Try again.':'That isn’t one of these verbs. Try again.','bad');
+      if(!it)return say(G.conj?'That isn’t one of these verb forms. Try again.':'That isn’t one of these verbs. Try again.','bad',true);
       const same=G.ships.find(o=>o.es===it.es);
-      say(`<b>${it.word}</b> means “${meaning(it)}”. `+(same?`Right verb, but the ship says “${meaning(same.it)}”.`:'That one isn’t up there right now.'),'bad');
+      say(`<b>${it.word}</b> means “${meaning(it)}”. `+(same?`Right verb, but the ship says “${meaning(same.it)}”.`:'That one isn’t up there right now.'),'bad',true);
     }
     function land(s){
       const it=s.it;
@@ -2074,7 +2077,7 @@ const ES=(()=>{
     document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
     function mark(ch){
       if(mode!=='play'&&mode!=='miss')return;if(kb)return typeKey(ch);input.focus({preventScroll:true});
-      input.setRangeText(ch,input.selectionStart,input.selectionEnd,'end');
+      input.setRangeText(ch,input.selectionStart,input.selectionEnd,'end');edited();
     }
     $('gmKeys').innerHTML=Object.entries(MARKS).map(([k,ch])=>`<button data-ch="${ch}" aria-label="Type ${ch}"><b>${ch}</b><small>${combo(k)}</small></button>`).join('');
     $('gmKeys').addEventListener('pointerdown',e=>e.preventDefault());$('gmKeys').onclick=e=>{const b=e.target.closest('button');if(b)mark(b.dataset.ch)};
@@ -2084,6 +2087,7 @@ const ES=(()=>{
       const ch=MARKS[e.key.toLowerCase()]||(Object.values(MARKS).includes(e.key.toLowerCase())?e.key.toLowerCase():MARKS[(e.code||'').replace('Key','').toLowerCase()]);
       if(ch){e.preventDefault();e.stopPropagation();if(!e.repeat)mark(ch)}
     },true);
+    input.addEventListener('input',edited);
     input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();if(!e.repeat)fire()}});
     $('gm').addEventListener('keydown',e=>{if(e.key==='Escape'){if(mode==='play')pause();else if(mode==='pause')resume()}});
     $('gmFire').addEventListener('pointerdown',e=>e.preventDefault()); // keep the phone keyboard open
@@ -2105,7 +2109,7 @@ const ES=(()=>{
     Object.defineProperty(input,'value',{configurable:true,get:()=>raw.get.call(input),set:v=>setText(v)});
     line.addEventListener('pointerdown',e=>{e.preventDefault();if(!kb||!typing())return;cur=[...line.querySelectorAll('span')].filter(s=>{const r=s.getBoundingClientRect();return e.clientX>r.left+r.width/2}).length;drawLine()});
     function typeKey(k){
-      if(!typing())return;if(k==='fire')return fire();const v=[...input.value];
+      if(!typing())return;if(k==='fire')return fire();edited();const v=[...input.value];
       if(k==='del'){if(cur)setText(v.filter((_,i)=>i!==cur-1).join(''),cur-1)}else if(v.length<40)setText([...v.slice(0,cur),k,...v.slice(cur)].join(''),cur+1);
     }
     {
